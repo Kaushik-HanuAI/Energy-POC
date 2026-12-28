@@ -5,7 +5,7 @@
 # ./run.sh test       run all checks
 set -euo pipefail
 cd "$(dirname "$0")"
-PORT="${PORT:-8000}"; HOST="${HOST:-127.0.0.1}"
+PORT="${PORT:-8003}"; HOST="${HOST:-127.0.0.1}"
 PY=backend/.venv/bin/python
 if [ ! -x "$PY" ]; then python3 -m venv backend/.venv; "$PY" -m pip install -q -r backend/requirements.txt; fi
 site() { [ -d frontend/node_modules ] || (cd frontend && npm install --no-audit --no-fund); (cd frontend && npm run build); }
