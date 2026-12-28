@@ -1,0 +1,95 @@
+{
+  "id": "processes", "title": "Technical Processes", "tone": "docs",
+  "lead": "How the plant, the data and the people work together, step by step. Every diagram names the documents it comes from.",
+  "sections": [
+    {"id": "sunlight-to-grid", "title": "From sunlight to the grid", "intro": "Select a step to see how it works, what to measure and what a fault does.", "blocks": [
+      {"type": "flow", "kind": "fact", "src": ["CP | 1.2 How a Solar Power Plant Generates Electricity", "CP | 3. Solar Plant Components and Their Monitoring Parameters"], "nodes": [
+        {"id": "a", "col": 0, "row": 0, "label": "Panels", "sub": "Light to DC", "icon": "sun", "how": "Silicon cells release electrons when light hits them. Utility panels are rated about 550–720 Wp each.", "watch": "Panel temperature, soiling, hotspots", "effect": "Output drops about 0.3–0.45% for each °C above 25 °C."},
+        {"id": "b", "col": 1, "row": 0, "label": "Strings", "sub": "20–30 panels in series", "icon": "link", "how": "Panels in series share one current and add up their voltage, up to 1,500 V DC.", "watch": "String current, voltage, insulation resistance", "effect": "0 A means a blown fuse or open connector. More than 10% below matching strings means a partial fault."},
+        {"id": "c", "col": 2, "row": 0, "label": "Combiner boxes", "sub": "8–24 strings", "icon": "box", "how": "Each string passes a fuse and surge protection before joining one larger cable.", "watch": "Fuse state, surge protection, box temperature", "effect": "Above 70 °C inside the box, a loose terminal can cause a DC arc fire."},
+        {"id": "d", "col": 3, "row": 0, "label": "Inverters", "sub": "DC to AC", "icon": "cpu", "how": "MPPT inputs find the best working point, then power electronics build a clean AC wave.", "watch": "AC and DC power, efficiency, cabinet temperature, fault code", "effect": "Efficiency below 96% or a cabinet above 70 °C points to ageing, dirty filters or a failing fan."},
+        {"id": "e", "col": 4, "row": 0, "label": "Transformer", "sub": "Low to high voltage", "icon": "zap", "how": "Voltage is raised, for example from 800 V to 33 kV, so power travels with lower losses.", "watch": "Oil and winding temperature, oil level, dissolved gas", "effect": "Oil above 85 °C raises an alarm and above 95 °C a trip, which can stop a whole block."},
+        {"id": "f", "col": 5, "row": 0, "label": "Switchgear and meter", "sub": "Protection and billing", "icon": "gauge", "how": "Breakers isolate faults in milliseconds. The revenue meter records the energy sold in 15-minute steps.", "watch": "Breaker state, relay flags, exported energy", "effect": "A trip stops export at once. The meter is the legal reference for billing."},
+        {"id": "g", "col": 6, "row": 0, "label": "Grid", "sub": "PCC, 11 / 33 / 132 kV", "icon": "plug", "how": "The plant power controller (PPC) keeps voltage, frequency and power factor inside the grid code.", "watch": "Active and reactive power, voltage, frequency", "effect": "Values outside the limits can bring fines or a forced disconnection."},
+        {"id": "w", "col": 1, "row": 1, "label": "Weather station", "sub": "Sunlight, temperature, wind", "icon": "cloud", "how": "Sunlight on the panel plane (POA) shows how much energy the plant should make right now.", "watch": "POA drift, frozen values, wind gusts", "effect": "Dust on the POA sensor makes it read low, so a weak plant looks healthy."},
+        {"id": "s", "col": 3, "row": 1, "label": "Monitoring platform", "sub": "Compare and alert", "icon": "monitor", "how": "Measured output is compared with weather and with identical neighbours.", "watch": "Data coverage, output ratio, alarms", "effect": "Without this comparison a partial fault looks like a cloudy day."}],
+        "edges": [["a", "b"], ["b", "c"], ["c", "d"], ["d", "e"], ["e", "f"], ["f", "g"], ["w", "s", "data"], ["d", "s", "data"], ["f", "s", "data"]]},
+      {"type": "callout", "kind": "example", "text": "Real-life picture: a string works like people holding hands in a line. If one person slows down, everyone in the line slows down. That is why one shaded panel cuts the current of its whole string.", "src": ["CP | 3.2 PV Strings & String Monitoring Systems"]}
+    ]},
+    {"id": "data-journey", "title": "How a measurement reaches the screen", "intro": "The plant sends data out. Nothing on the internet can send commands back in through this path.", "blocks": [
+      {"type": "flow", "kind": "proposal", "src": ["CP | 7.1 Plain-Language Layer Responsibilities", "CP | 7.4 Data Acquisition Flow Diagram (Equipment to Storage)", "CP | 7.5 Data Processing Flow Diagram"], "nodes": [
+        {"id": "a", "col": 0, "row": 0, "label": "Plant equipment", "sub": "Inverters, meters, weather", "icon": "factory", "how": "Devices offer live values over Modbus TCP, SunSpec, OPC-UA, IEC 61850 or DNP3."},
+        {"id": "b", "col": 1, "row": 0, "label": "Edge gateway", "sub": "Read-only, in a DMZ", "icon": "router", "how": "The gateway reads values, adds a UTC time stamp and keeps a local copy when the internet drops. It has no open inbound ports."},
+        {"id": "c", "col": 2, "row": 0, "label": "Secure ingest", "sub": "Encrypted, outbound", "icon": "lock", "how": "Batches travel over HTTPS with certificates on both sides (mTLS)."},
+        {"id": "d", "col": 3, "row": 0, "label": "Quality checks", "sub": "Five stages", "icon": "check", "how": "Remove duplicates, check ranges and meter resets, check the sunlight sensor, separate grid limits from faults, then calculate KPIs.", "effect": "Without checks, one stuck sensor can trigger false alarms or hide a loss."},
+        {"id": "e", "col": 4, "row": 0, "label": "Databases", "sub": "Raw and clean data", "icon": "database", "how": "Raw values are never overwritten. Clean values, assets, work orders and pictures are stored next to them."},
+        {"id": "f", "col": 5, "row": 0, "label": "Dashboard", "sub": "KPIs, alarms, reports", "icon": "monitor", "how": "People see live status, losses and work orders for their own role."},
+        {"id": "g", "col": 5, "row": 1, "label": "AI and analytics", "sub": "Findings and forecasts", "icon": "brain", "how": "Models compare, forecast and rank losses. A person approves each action."}],
+        "edges": [["a", "b"], ["b", "c"], ["c", "d"], ["d", "e"], ["e", "f"], ["e", "g"], ["g", "f"]]},
+      {"type": "bars", "title": "How often each source is read", "unit": "minutes", "kind": "proposal", "horizontal": true, "labels": ["Battery (BMS / PCS)", "Inverters", "Strings", "Weather station", "Revenue meter"], "series": [{"name": "Interval", "data": [1, 5, 5, 5, 15]}], "note": "Critical alarms are sent at once.", "src": ["CP | 2.2 End-to-End Capabilities Built Into the Solution", "SD | Screen content: channels"]},
+      {"type": "callout", "kind": "example", "text": "A site loses its mobile connection for an afternoon. The gateway keeps storing readings and sends them when the line returns. The quality check removes the 12 repeated packets, so the daily energy total stays right.", "src": ["AI | 1) AI Data Quality & Sensor Healing (Cleaning Dirty Numbers Before Calculating)", "CP | 12. Challenges, Risks, and Dependencies"]}
+    ]},
+    {"id": "scada-levels", "title": "Level 1 and Level 2 SCADA", "intro": "Each inverter brand has its own control screen. The project adds one common level above them.", "blocks": [
+      {"type": "table", "kind": "fact", "columns": ["", "Level 1: OEM SCADA", "Level 2: Integrated SCADA"], "rows": [
+        ["Who provides it", "The equipment manufacturer", "The operator or integrator"],
+        ["What it covers", "One brand, individual units", "The whole plant or a portfolio of brands"],
+        ["Good for", "Local real-time control and alarms", "Comparing sites, common reports, shared KPIs"],
+        ["Main limit", "Closed systems and different data structures", "Depends on the data quality of Level 1"]], "src": ["DR | Level 1 – OEM SCADA Systems (Turbine/Inverter Level)", "DR | Level 2 – Integrated SCADA Systems (Plant and Portfolio Level)"]},
+      {"type": "callout", "kind": "proposal", "text": "Rule for this project: show every brand in one layout, but always keep the manufacturer’s original fault code. Warranty claims depend on it.", "src": ["CP | 2.2 End-to-End Capabilities Built Into the Solution"]}
+    ]},
+    {"id": "alarm-to-repair", "title": "From alarm to proven repair", "intro": "An alarm is finished only when a site operator has proof that the power is back.", "blocks": [
+      {"type": "flow", "kind": "proposal", "src": ["CP | 4.9 Fault Detection and Alarm Management (CMMS Core)", "PG | Point B: CMMS — Alarm Management & Site Security", "CM | Screen content: alarm actions"], "nodes": [
+        {"id": "0", "col": 0, "row": 0, "label": "Reported", "sub": "Response clock starts", "icon": "bell", "how": "An alarm arrives from SCADA, the battery system, the AI or a person."},
+        {"id": "1", "col": 1, "row": 0, "label": "Acknowledged", "sub": "Helpdesk", "icon": "headset", "how": "Helpdesk checks the alarm and opens a case (HD). This stops the response clock, not the outage clock."},
+        {"id": "2", "col": 2, "row": 0, "label": "Dispatched", "sub": "Helpdesk", "icon": "send", "how": "A work order (WO) goes to the own crew or an external crew."},
+        {"id": "3", "col": 3, "row": 0, "label": "Repair in progress", "sub": "Service crew", "icon": "wrench", "how": "The crew starts work and records labour, parts and travel."},
+        {"id": "4", "col": 4, "row": 0, "label": "Restored", "sub": "Outage clock stops", "icon": "zap", "how": "The crew records what was fixed and when the power came back."},
+        {"id": "5", "col": 5, "row": 0, "label": "Verified closed", "sub": "Site operator", "icon": "check", "how": "The operator compares live output with neighbouring units before closing."}],
+        "edges": [["0", "1"], ["1", "2"], ["2", "3"], ["3", "4"], ["4", "5"]]},
+      {"type": "bars", "title": "Time allowed to acknowledge an alarm", "unit": "minutes", "kind": "proposal", "horizontal": true, "labels": ["P1 Critical", "P2 Degraded", "P3 Routine"], "series": [{"name": "Target", "data": [15, 60, 240]}], "src": ["PG | Point B: CMMS — Alarm Management & Site Security", "CP | 4.9 Fault Detection and Alarm Management (CMMS Core)"]},
+      {"type": "callout", "kind": "example", "text": "Alarm AL-1001 reports that inverter INV-07 has stopped. Helpdesk acknowledges it after 4 minutes, well inside the 15-minute target, and sends work order WO-1001.", "src": ["US | Role 3: Helpdesk Staff"]}
+    ]},
+    {"id": "hydrogen-chain", "title": "How the electrolyser makes hydrogen", "intro": "The values are the baseline of the demo train in the prototype.", "blocks": [
+      {"type": "flow", "kind": "sample", "src": ["EG | 5. The 8 Plant Subsystems Inside \"Process & controls\"", "VG | Screen content: flow nodes", "ED | Screen content: seed", "DR | Core BoP Subsystems"], "nodes": [
+        {"id": "water", "col": 0, "row": 0, "label": "Water treatment", "sub": "210 L/h at 0.19 µS/cm", "icon": "droplet", "how": "Raw water at 360 µS/cm is cleaned until almost no minerals remain.", "watch": "Conductivity, flow, tank level 73%", "effect": "Rising conductivity shows the resin is used up. Minerals can then foul the stack."},
+        {"id": "power", "col": 0, "row": 1, "label": "Rectifier and cooling", "sub": "2,852 A at 298 V", "icon": "zap", "how": "The rectifier turns 1,000 kW AC into 850 kW DC. A cooling loop removes heat.", "watch": "Current, voltage, power factor 0.98, coolant 31 °C", "effect": "Weak cooling limits the load the plant can carry."},
+        {"id": "stack", "col": 1, "row": 0, "label": "Stack (HZA)", "sub": "1.86 V per cell", "icon": "atom", "how": "Cells split water into hydrogen and oxygen. The stack makes 18.5 kg/h.", "watch": "Cell voltage, spread 28 mV, 51 → 59 °C", "effect": "Higher cell voltage means more electricity for the same hydrogen."},
+        {"id": "sep", "col": 2, "row": 0, "label": "Separation (HZB)", "sub": "99.930% H₂", "icon": "filter", "how": "Water droplets are separated from the gas. The amount of hydrogen in the oxygen side is watched.", "watch": "Level 46%, 480 ppmv O₂, 0.06% H₂ in O₂", "effect": "Gas crossing between the sides is a safety concern."},
+        {"id": "pur", "col": 3, "row": 0, "label": "Purification (HZC)", "sub": "99.998% H₂", "icon": "sparkles", "how": "Remaining oxygen and moisture are removed.", "watch": "5 ppmv O₂, dew point −64 °C, 18.0 kg/h", "effect": "If oxygen or moisture rises, the gas can fail its quality specification."},
+        {"id": "sto", "col": 4, "row": 0, "label": "Compression and storage", "sub": "149.2 → 144.2 bar(g)", "icon": "cylinder", "how": "Hydrogen is compressed and stored. The demo tank holds 232 kg.", "watch": "Tank pressure, inventory, valve feedback", "effect": "A wrong pressure or valve signal makes the stored amount uncertain."},
+        {"id": "safe", "col": 3, "row": 1, "label": "Safety system", "sub": "Works locally", "icon": "shield", "how": "Emergency stop, gas detectors, fire panel and pressure relief act on site. The dashboard only shows their state.", "effect": "Safety never depends on the cloud."}],
+        "edges": [["water", "stack"], ["power", "stack"], ["stack", "sep"], ["sep", "pur"], ["pur", "sto"], ["safe", "pur", "data"]]},
+      {"type": "table", "kind": "sample", "title": "Five situations the prototype can show", "columns": ["Situation", "Alarm", "What changes", "What it means"], "rows": [
+        ["Baseline", "A-011", "18.0 kg/h from 1,000 kW AC, 55.56 kWh/kg", "Healthy operation, one cooling inspection is due"],
+        ["Purification drift", "A-201", "Oxygen 5 → 170 ppmv, dew point −64 → −43 °C", "The dryer or purifier no longer removes enough oxygen and moisture"],
+        ["Water quality drift", "A-104", "Conductivity 0.19 → 1.23 µS/cm, flow 210 → 187 L/h", "The water treatment needs service before it harms the stack"],
+        ["Stack efficiency drift", "A-318", "61.76 kWh/kg, 1.86 → 1.99 V per cell, spread 28 → 69 mV", "More electricity makes less hydrogen"],
+        ["Analyzer data loss", "A-206", "Gas quality values are missing", "Quality cannot be confirmed, so it is escalated at once"]], "src": ["EG | 6. How Efficiency & Fault Scenarios Work (5 Built-In Scenarios)"]}
+    ]},
+    {"id": "power-types", "title": "Active, reactive and apparent power", "intro": "The grid cares about more than kilowatts. Move the sliders to see why a low power factor needs more current.", "blocks": [
+      {"type": "widget", "name": "triangle", "kind": "derived", "calc": "S = V × I, P = V × I × cos φ, Q = V × I × sin φ", "data": {"volts": 230, "amps": 10, "pf": 0.9}, "note": "Starting values are the motor example in the document: 230 V and 10 A give 2,300 VA, and 2,070 W of useful power at a power factor of 0.9.", "src": ["DR | What is Reactive Power?", "VG | Effect of Low Power Factor (High Reactive Power Q)"]},
+      {"type": "cards", "kind": "fact", "items": [
+        {"title": "PPC: the plant’s driver", "body": "The plant power controller sends set points to inverters and battery. It controls active and reactive power, power factor and how fast output rises or falls.", "example": "Like cruise control: it keeps the plant at the speed the grid operator allows."},
+        {"title": "PCC: the border with the utility", "body": "The point of common coupling is the physical connection to the grid. Ownership, metering and grid limits are defined here.", "example": "Like the water meter at the edge of a property: everything on one side is yours."}], "src": ["DR | Solar + BESS + Hydrogen", "VG | PPC — Plant Power Controller (The Brain)", "CP | 3.13 Grid Connection & Power Evacuation (PPC & PCC)"]}
+    ]},
+    {"id": "battery", "title": "How the battery is used", "intro": "The battery plan is only a suggestion. An operator approves it before anything moves.", "blocks": [
+      {"type": "cards", "kind": "sample", "items": [
+        {"title": "Peak shaving", "body": "Discharge between 17:00 and 21:00 to lower the highest grid import."},
+        {"title": "Energy shifting", "body": "Store surplus midday solar and use it in the evening."},
+        {"title": "Trading cycle", "body": "Charge at a low price and discharge at a high price, after wear cost."}], "src": ["VG | 3 Battery Modes", "AI | 6) Battery Dispatch & Grid Optimization (H-AI EMS)"]},
+      {"type": "callout", "kind": "example", "text": "At Serra Azul the sample evening price is €110/MWh and the off-peak price €45/MWh. The simulator includes 88% round-trip efficiency, €13/MWh wear and a 15% reserve, and checks that no hour breaks the grid limit.", "src": ["AI | 6) Battery Dispatch & Grid Optimization (H-AI EMS)"]}
+    ]},
+    {"id": "security", "title": "Protecting data and reporting incidents", "intro": "Data for outside partners is stripped of names and exact values. If a rule is broken, nothing is sent.", "blocks": [
+      {"type": "flow", "kind": "fact", "src": ["PY | Function partner_event", "PG | Point E: Cybersecurity, Regulatory Compliance & Pseudonymized Feed", "CY | Pseudonymized data streams"], "nodes": [
+        {"id": "a", "col": 0, "row": 0, "label": "Plant event", "sub": "Names and values", "icon": "file", "how": "An internal event holds the client, project, item, time and value."},
+        {"id": "b", "col": 1, "row": 0, "label": "Check permission", "sub": "Verified grant", "icon": "key", "how": "The partner, the purpose, the allowed items and the expiry date must match a verified grant."},
+        {"id": "c", "col": 2, "row": 0, "label": "Coarsen", "sub": "15-minute time slots", "icon": "layers", "how": "Exact times and numbers are refused. Only finished 15-minute slots and bands such as low, normal and high pass."},
+        {"id": "d", "col": 3, "row": 0, "label": "Replace IDs", "sub": "HMAC-SHA256 tokens", "icon": "hash", "how": "Real identifiers become tokens that differ for each partner."},
+        {"id": "e", "col": 4, "row": 0, "label": "Partner feed", "sub": "Safe to share", "icon": "send", "how": "The partner sees that something is low, but not which plant it is."},
+        {"id": "x", "col": 2, "row": 1, "label": "Blocked", "sub": "Nothing is sent", "icon": "ban", "how": "Any rule violation raises FeedPolicyError and stops the whole message (fail-closed)."}],
+        "edges": [["a", "b"], ["b", "c"], ["c", "d"], ["d", "e"], ["b", "x", "data"], ["c", "x", "data"]]},
+      {"type": "steps", "title": "What must happen after a serious incident", "kind": "fact", "src": ["CY | CERT coordination and incident response", "CP | 7.8 Built-In Cybersecurity, Regulatory Compliance & Privacy"], "items": [
+        {"title": "1 hour", "body": "A supplier informs the operator (contract target)."}, {"title": "24 hours", "body": "Early warning to the authority."}, {"title": "72 hours", "body": "Incident notification, with a parallel GDPR check."}, {"title": "1 month", "body": "Final report."}]}
+    ]}
+  ]
+}

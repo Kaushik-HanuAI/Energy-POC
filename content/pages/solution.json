@@ -1,0 +1,141 @@
+{
+  "id": "solution", "title": "Power Plant Solution Proposal", "tone": "solution",
+  "lead": "A complete monitoring, maintenance and AI platform for a solar power plant that has no central dashboard today.",
+  "sections": [
+    {"id": "starting-point", "title": "Where the client starts", "intro": "The plant produces electricity, but nobody can see in one place how well it is doing.", "blocks": [
+      {"type": "callout", "kind": "assumption", "text": "This proposal assumes that the client has solar plant equipment, but no central dashboard, no maintenance system and no AI layer. What is really installed will be checked in the first two weeks.", "src": ["CP | 1. Project Understanding and Introduction", "CP | 8. Project Implementation Roadmap (Phases 1–9)"]},
+      {"type": "cards", "kind": "fact", "items": [
+        {"title": "Many brands, many portals", "body": "Each inverter brand has its own screen and fault codes, so engineers copy numbers into spreadsheets."},
+        {"title": "Clouds or a fault?", "body": "Without sunlight data next to output, nobody can tell a cloudy hour from a weak inverter."},
+        {"title": "Repairs in chat messages", "body": "Alarms handled by phone or chat are forgotten, and crews arrive without the right part."},
+        {"title": "Wrong sensor values", "body": "A stuck sunlight sensor or a repeated packet causes false alarms or hides a real loss."},
+        {"title": "Grid limits look like faults", "body": "If the utility orders a lower output, the plant can be blamed for a loss it did not cause."},
+        {"title": "No link to money", "body": "Daily faults and repair costs are not connected to the value of the plant or to warranty claims."}], "src": ["CP | 1.5 Typical Challenges Faced by Solar Power Plants"]},
+      {"type": "callout", "kind": "example", "text": "In the 32 MWp sample plant, one string loses 14% of its current and one inverter slows down at noon. The plant still exports power, so nothing looks broken. The monthly bill then shows 4,380 MWh instead of 4,600 MWh, which is €13,860 less.", "src": ["CP | 1.4 Why Real-Time Monitoring and Analytics Are Essential"]}
+    ]},
+    {"id": "layers", "title": "What we build: four layers", "intro": "Each layer works on its own and prepares the next one.", "blocks": [
+      {"type": "layers", "kind": "proposal", "src": ["CP | 2.1 Four-Layer Solution Overview"], "items": [
+        {"title": "AI, energy management and digital twin", "product": "H-AI Intelligence · EMS · Digital Twin", "body": "Find hidden faults, rank losses by value, forecast output, plan the battery and compare 10-year options."},
+        {"title": "Maintenance, helpdesk and security", "product": "H-AI Asset", "body": "Six alarm stages, response timers, repair guides, spare parts, warranties and gate passes."},
+        {"title": "Monitoring dashboard", "product": "H-AI SCADA", "body": "One history of all measurements. Drill down from site to block, inverter, string and module."},
+        {"title": "Data collection at the plant", "product": "H-AI Edge", "body": "A read-only gateway reads all devices, keeps data during outages and checks its quality."}]}
+    ]},
+    {"id": "architecture", "title": "Solution architecture", "intro": "Four separated zones. Control and safety stay inside the plant.", "blocks": [
+      {"type": "flow", "kind": "proposal", "height": 470, "src": ["CP | 7.1 Plain-Language Layer Responsibilities", "CP | 7.2 Overall System Architecture Diagram", "CP | 7.8 Built-In Cybersecurity, Regulatory Compliance & Privacy"], "groups": [
+        {"label": "Zone 1 · Plant network", "col": 0, "row": 0, "cols": 1, "rows": 3}, {"label": "Zone 2 · DMZ", "col": 1, "row": 0, "cols": 1, "rows": 3}, {"label": "Zone 3 · Core platform", "col": 2, "row": 0, "cols": 3, "rows": 3}, {"label": "Zone 4 · Partners", "col": 5, "row": 0, "cols": 1, "rows": 3}], "nodes": [
+        {"id": "dev", "col": 0, "row": 0, "label": "Plant equipment", "sub": "Strings, inverters, meters", "icon": "factory", "how": "Panels, inverters, transformers, switchgear, weather station, revenue meter and an optional battery."},
+        {"id": "ppc", "col": 0, "row": 2, "label": "Local control", "sub": "OEM SCADA, PLC, PPC", "icon": "sliders", "how": "Safety, interlocks and grid control run on site. If the internet fails, the plant keeps working and protecting itself."},
+        {"id": "gw", "col": 1, "row": 1, "label": "Edge gateway", "sub": "Read-only, buffers data", "icon": "router", "how": "Reads Modbus TCP, SunSpec, OPC-UA, IEC 61850, DNP3 and MQTT. Sends data out only."},
+        {"id": "ing", "col": 2, "row": 1, "label": "Ingest and quality", "sub": "mTLS, checks", "icon": "check", "how": "Receives encrypted batches, removes duplicates and flags doubtful sensors."},
+        {"id": "db", "col": 3, "row": 1, "label": "Data storage", "sub": "Time series, assets, files", "icon": "database", "how": "A time-series database for measurements, a relational database for assets and work orders, and an object store for photos."},
+        {"id": "ai", "col": 3, "row": 0, "label": "AI and analytics", "sub": "Faults, losses, forecasts", "icon": "brain", "how": "Compares matched units, forecasts output, ranks losses and suggests actions."},
+        {"id": "app", "col": 4, "row": 1, "label": "Dashboard and apps", "sub": "Web and mobile", "icon": "monitor", "how": "Dashboards, alarms, work orders and reports, with single sign-on and strong login."},
+        {"id": "al", "col": 4, "row": 2, "label": "Alerts and reports", "sub": "Email, SMS, push", "icon": "bell", "how": "Messages go to the right person. Reports are sent on a schedule as PDF or Excel."},
+        {"id": "ps", "col": 5, "row": 1, "label": "Partner feed", "sub": "Pseudonymised", "icon": "shield", "how": "Partners receive tokens and coarse levels, never names or exact values. If a rule fails, nothing is sent."}],
+        "edges": [["dev", "gw", "read only"], ["ppc", "gw", "read only"], ["gw", "ing", "encrypted"], ["ing", "db"], ["db", "ai"], ["ai", "app"], ["db", "app"], ["app", "al"], ["app", "ps"]]},
+      {"type": "table", "kind": "proposal", "title": "Two ways to host the platform", "columns": ["", "Cloud (suggested default)", "On the client’s servers"], "rows": [
+        ["When it fits", "No rule against cloud hosting", "Strict national rules on where grid data is kept"],
+        ["Software", "Containers with separated client data", "The same containers in a private data centre"]], "src": ["CP | 7.1 Plain-Language Layer Responsibilities"]}
+    ]},
+    {"id": "dashboard", "title": "The monitoring dashboard", "intro": "An interactive example of the proposed screens. Select a site or a tab.", "blocks": [
+      {"type": "widget", "name": "dashboard", "kind": "sample", "src": ["SD | Screen content: projects", "SD | Screen content: blueprint", "SD | Screen content: equipment view", "PG | Point A: Asset Intelligence & Operations Dashboard"], "data": {
+        "sites": [
+          {"name": "Serra Azul Solar", "place": "Brazil", "mwp": 32, "actual": 4380, "forecast": 4600, "poa": 171, "availability": 98.1, "coverage": 98.7, "bess": 12, "price": 63},
+          {"name": "Ridgeview Solar", "place": "Kenya", "mwp": 24, "actual": 3590, "forecast": 3530, "poa": 186, "availability": 99.1, "coverage": 99.4, "bess": 8, "price": 71},
+          {"name": "Havel Solar", "place": "Germany", "mwp": 18, "actual": 1790, "forecast": 1860, "poa": 124, "availability": 97.8, "coverage": 97.2, "bess": 0, "price": 77}],
+        "hours": ["06:00", "07:30", "09:00", "10:30", "12:00", "13:30", "15:00", "16:30", "18:00"],
+        "unit": [0, 24, 122, 238, 335, 274, 151, 35, 0], "peer": [0, 31, 143, 259, 336, 295, 181, 41, 0],
+        "poaDay": [0, 235, 524, 765, 921, 783, 454, 100, 0],
+        "inverters": [["INV-07", 0.722, "MPPT 2 current imbalance"], ["INV-08", 0.963, "No confirmed exception"], ["INV-12", 0.924, "Prior fan alarm"]],
+        "strings": [["STR-A17", 10.7, 12.4], ["STR-A18", 12.3, 12.4], ["STR-A19", 12.8, 12.6]],
+        "orders": [["WO-1001", "INV-07", "MPPT 2 underperformance", "Open", "High"], ["WO-1002", "STR-A17", "Inspect and verify soiling sample", "In progress", "Medium"], ["WO-1003", "INV-12", "Review approved inverter firmware", "Acknowledged", "Medium"], ["WO-1004", "LOG-01", "Investigate repeated logger timestamps", "Open", "High"], ["WO-1005", "INV-08", "Verify fan replacement", "Resolved", "Low"]]},
+        "note": "Synthetic sample values from the prototype. In the real system these screens show live plant data."},
+      {"type": "media", "kind": "sample", "title": "Screens of the existing prototype", "items": [
+        {"file": "screen_dash_portfolio.png", "caption": "Portfolio: all sites, energy and priorities"}, {"file": "screen_dash_equipment.png", "caption": "Equipment: one inverter compared with its neighbour"},
+        {"file": "screen_dash_battery.png", "caption": "Battery plan simulator"}, {"file": "screen_cmms.png", "caption": "Alarm and work order board"}], "src": ["SD | Screen content: portfolio", "CM | CMMS Operations"]},
+      {"type": "sections-list", "kind": "proposal", "title": "All 16 dashboard modules", "file": "CP", "parent": "4. Dashboard Modules and Features", "src": ["CP | 4. Dashboard Modules and Features"]}
+    ]},
+    {"id": "components", "title": "Every component and what we measure", "intro": "Choose a component to see its job and its full parameter table with normal and abnormal values.", "blocks": [
+      {"type": "components", "kind": "fact", "file": "CP", "src": ["CP | 3. Solar Plant Components and Their Monitoring Parameters"], "items": [
+        {"name": "Solar panels", "image": "module.png", "section": "3.1 Solar PV Modules / Panels", "job": "Turn sunlight into DC electricity."},
+        {"name": "Strings", "image": "string.png", "section": "3.2 PV Strings & String Monitoring Systems", "job": "Connect 20–30 panels in series. The string current shows field faults fastest."},
+        {"name": "Combiner boxes", "image": "combiner.png", "section": "3.3 Combiner Boxes", "job": "Join strings safely with fuses and surge protection."},
+        {"name": "Cables and connectors", "image": "cable.png", "section": "3.4 DC Cables, AC/MV Cables, and Connectors", "job": "Carry power with little loss for 25 years or more."},
+        {"name": "Inverters", "image": "inverter.png", "section": "3.5 Solar Inverters & MPPT Channels", "job": "Change DC to AC and keep each string group at its best point."},
+        {"name": "Transformers", "image": "transformer.png", "section": "3.6 Step-Up Transformers", "job": "Raise the voltage for transport to the grid."},
+        {"name": "AC panels", "image": "acpanel.png", "section": "3.7 AC Distribution Panels (LV/MV Panels)", "job": "Collect inverter outputs and supply the plant’s own equipment."},
+        {"name": "Switchgear", "image": "switchgear.png", "section": "3.8 Switchgear and Circuit Breakers (LV & MV/HV)", "job": "Disconnect faulty sections within milliseconds."},
+        {"name": "Revenue meter", "image": "meter.png", "section": "3.9 Energy / Revenue Meters (MTR-01)", "job": "Count the energy sold. This is the reference for billing."},
+        {"name": "Weather station", "image": "weather.png", "section": "3.10 Weather Monitoring Stations", "job": "Show how much energy the plant should make now."},
+        {"name": "Gateway", "image": "gateway.png", "section": "3.11 Data Loggers & Communication Gateways (LOG-01, GW-01)", "job": "Collect readings and keep them during internet outages."},
+        {"name": "SCADA and PLC", "image": "scada.png", "section": "3.12 SCADA & PLC Systems", "job": "Run local automation and bring brands together."},
+        {"name": "Grid connection", "image": "grid.png", "section": "3.13 Grid Connection & Power Evacuation (PPC & PCC)", "job": "Keep the plant inside the utility’s rules."},
+        {"name": "Battery storage", "image": "bess.png", "section": "3.14 Battery Energy Storage Systems (BESS — If Applicable)", "job": "Store energy and release it when it is needed. Only if installed."},
+        {"name": "Trackers and other equipment", "image": "tracker.png", "section": "3.15 Other Supporting Electrical & Monitoring Equipment", "job": "Follow the sun, protect against lightning and secure the site."}]}
+    ]},
+    {"id": "kpis", "title": "KPIs that matter", "intro": "Three levels: the plant, the inverters and the equipment.", "blocks": [
+      {"type": "widget", "name": "pr", "kind": "derived", "calc": "PR = 100 × energy (MWh) ÷ (capacity (MWp) × sunlight (kWh/m²))", "data": {"mwh": 4380, "mwp": 32, "poa": 171}, "note": "Starts with the Serra Azul sample month: 4,380 MWh, 32 MWp and 171 kWh/m².", "src": ["CP | 9.1 Plant-Level KPIs (Executive & Contractual)", "SD | Screen content: projects"]},
+      {"type": "doc-table", "kind": "proposal", "file": "CP", "section": "9.1 Plant-Level KPIs (Executive & Contractual)", "title": "Plant level", "src": ["CP | 9.1 Plant-Level KPIs (Executive & Contractual)"]},
+      {"type": "doc-table", "kind": "proposal", "file": "CP", "section": "9.2 Inverter-Level KPIs (Engineering & Diagnostics)", "title": "Inverter level", "src": ["CP | 9.2 Inverter-Level KPIs (Engineering & Diagnostics)"]},
+      {"type": "doc-table", "kind": "proposal", "file": "CP", "section": "9.3 Equipment-Level KPIs (Field & Asset Management)", "title": "Equipment level", "src": ["CP | 9.3 Equipment-Level KPIs (Field & Asset Management)"]}
+    ]},
+    {"id": "energy-balance", "title": "Generation and consumption monitoring", "intro": "The platform follows every kilowatt-hour from the inverters to the bill.", "blocks": [
+      {"type": "flow", "kind": "proposal", "src": ["CP | 4.6 Energy Generation and Consumption Analytics", "CP | 3.9 Energy / Revenue Meters (MTR-01)", "CP | 3.7 AC Distribution Panels (LV/MV Panels)"], "nodes": [
+        {"id": "a", "col": 0, "row": 0, "label": "Inverter generation", "sub": "Sum of all units", "icon": "cpu", "how": "The energy counters of all inverters are added up."},
+        {"id": "b", "col": 1, "row": 1, "label": "Plant’s own use", "sub": "0.5–1.5% of capacity", "icon": "plug", "how": "Lighting, cooling, trackers and the control room.", "effect": "A jump at night points to a stuck cooling unit or heater."},
+        {"id": "c", "col": 1, "row": 0, "label": "Cable and transformer losses", "sub": "About 1–2%", "icon": "zap", "how": "Normal difference between inverters and the grid meter.", "effect": "More than 3% points to a meter fault, theft or an unseen loss."},
+        {"id": "d", "col": 1, "row": 2, "label": "Battery", "sub": "Charge and discharge", "icon": "battery", "how": "Energy stored and released, if a battery is installed."},
+        {"id": "e", "col": 2, "row": 0, "label": "Metered export", "sub": "The billed energy", "icon": "gauge", "how": "The revenue meter at the grid connection is the only number used for billing."},
+        {"id": "f", "col": 3, "row": 0, "label": "Reports", "sub": "15 min, daily, monthly", "icon": "file", "how": "One agreed number for operations, finance and the utility."}],
+        "edges": [["a", "c"], ["a", "b"], ["a", "d"], ["c", "e"], ["d", "e"], ["e", "f"]]}
+    ]},
+    {"id": "alerts", "title": "Alerts and anomaly detection", "intro": "The system looks for three kinds of problems and tells the right person.", "blocks": [
+      {"type": "cards", "kind": "proposal", "items": [
+        {"title": "A limit is crossed", "body": "Fixed rules, such as transformer oil above 85 °C.", "tag": "Rule"},
+        {"title": "A unit differs from its neighbours", "body": "The same sun, the same model, but less output. This finds partial faults.", "tag": "Comparison"},
+        {"title": "A pattern looks unusual", "body": "Models see several small changes together before a fault code appears.", "tag": "AI"}], "src": ["CP | 6.1 Rule-Based Logic vs. Conventional Analytics vs. AI/ML Models", "CP | 3.6 Step-Up Transformers"]},
+      {"type": "table", "kind": "proposal", "title": "Who is told, and how fast", "columns": ["Priority", "Acknowledge within", "Example", "Channels"], "rows": [
+        ["P1 Critical", "15 min", "Inverter stopped producing", "Dashboard, SMS, push, email. Escalates to management"],
+        ["P2 Degraded", "60 min", "Battery cooling alarm, limited output", "Dashboard, push, email"],
+        ["P3 Routine", "240 min", "Short data gap at a gateway", "Dashboard, email"]], "note": "The timers and the list of channels are in the documents. The split of channels by priority is our proposal and can be configured.", "src": ["CP | 4.16 Notification and Escalation Management", "CM | Screen content: seed", "PG | Point B: CMMS — Alarm Management & Site Security"]},
+      {"type": "callout", "kind": "example", "text": "A tripped substation breaker could set off 200 inverter alarms at once. The platform groups them under one main alarm, so the operator sees the cause and not the noise.", "src": ["CP | 14. Intelligent Alarm Prioritization (Noise Suppression)"]}
+    ]},
+    {"id": "reports", "title": "Performance analysis and reports", "blocks": [
+      {"type": "table", "kind": "proposal", "columns": ["Report", "For", "Main content"], "rows": [
+        ["Daily operations summary", "Operations team", "Generation, availability, open alarms"],
+        ["Weekly O&M and SLA report", "Maintenance lead", "Response times, repairs, top losses"],
+        ["Monthly investor and asset pack", "Owners and lenders", "Generation against budget, PR, availability, costs"],
+        ["Annual yield and degradation audit", "Asset managers", "Long-term trend against the warranty curve"]], "note": "Report types come from the document. The “For” column is our reading of who needs each one.", "src": ["CP | 4.13 Reports and Automated Reporting", "CP | 4.10 Historical Data and Trend Analysis"]}
+    ]},
+    {"id": "roadmap", "title": "Implementation in nine phases", "intro": "About 52 weeks. A pilot site is live after the first five phases, by week 16.", "blocks": [
+      {"type": "timeline", "kind": "proposal", "unit": "week", "max": 52, "src": ["CP | 8. Project Implementation Roadmap (Phases 1–9)"], "items": [
+        {"from": 1, "to": 2, "label": "1. Site assessment", "detail": "Workshops, equipment list and missing sensors"},
+        {"from": 3, "to": 4, "label": "2. System design", "detail": "Architecture, network zone, tags and KPI formulas"},
+        {"from": 5, "to": 8, "label": "3. Data connection", "detail": "Gateway installed, coverage above 98% in a 14-day stability check"},
+        {"from": 9, "to": 11, "label": "4. Backend and database", "detail": "Data storage, quality engine, APIs and user roles"},
+        {"from": 12, "to": 16, "label": "5. Dashboard", "detail": "All 16 modules, reports and alerts"},
+        {"from": 17, "to": 28, "label": "6. AI and ML", "detail": "Models are trained and tested behind approval gates"},
+        {"from": 29, "to": 32, "label": "7. Testing", "detail": "Meter comparison, user tests and security gates"},
+        {"from": 33, "to": 36, "label": "8. Go-live", "detail": "Training, handover and support desk"},
+        {"from": 37, "to": 52, "label": "9. Improvement", "detail": "Retraining, more sites and new features"}]},
+      {"type": "table", "kind": "proposal", "title": "What comes first, what comes later", "columns": ["First delivery (phases 1–5)", "Later (phases 6–9)", "Needs extra hardware or data"], "rows": [
+        ["Gateway, dashboard, data checks", "Forecasting, fault prediction, useful-life estimates", "String view: smart combiner boxes or multi-MPPT inverters"],
+        ["Alarm workflow, helpdesk, spare parts", "Root cause assistant", "Drone inspection: regular RGB and thermal flights"],
+        ["Daily and monthly reports, alerts", "10-year financial model, more sites", "Degradation models: at least 12–24 months of clean data"]], "src": ["CP | 11.2 Phased Scope Boundaries (Initial vs. Future vs. Hardware-Dependent)"]}
+    ]},
+    {"id": "benefits", "title": "Expected business benefits", "intro": "These are targets from the project documents. The pilot measures what is really reached.", "blocks": [
+      {"type": "stats", "kind": "assumption", "src": ["CP | 8. Project Implementation Roadmap (Phases 1–9)", "CP | 9.3 Equipment-Level KPIs (Field & Asset Management)", "CP | 4.13 Reports and Automated Reporting", "CP | 1.4 Why Real-Time Monitoring and Analytics Are Essential"], "items": [
+        {"label": "Energy recovered", "value": "+3–8", "unit": "%", "note": "Target after go-live"},
+        {"label": "Repair time", "value": "−40", "unit": "%", "note": "Target for mean time to repair"},
+        {"label": "Manual reporting saved", "value": "10–15", "unit": "h/week", "note": "Estimate"},
+        {"label": "Faults found earlier", "value": "3–6", "unit": "weeks", "note": "Compared with waiting for the bill"}]},
+      {"type": "callout", "kind": "assumption", "text": "The documents give no measured proof for these targets. We suggest agreeing a baseline before the pilot starts, so the gain can be shown with the client’s own data.", "src": ["CP | 8. Project Implementation Roadmap (Phases 1–9)"]}
+    ]},
+    {"id": "risks", "title": "Risks and how we handle them", "blocks": [
+      {"type": "doc-table", "kind": "proposal", "file": "CP", "section": "12. Challenges, Risks, and Dependencies", "src": ["CP | 12. Challenges, Risks, and Dependencies"]}
+    ]},
+    {"id": "questions", "title": "Questions for the client", "intro": "Critical questions must be answered before the design and the price are final.", "blocks": [
+      {"type": "questions", "kind": "proposal", "file": "CP", "parent": "10. Discovery Questions to Ask the Client", "src": ["CP | 10. Discovery Questions to Ask the Client"]}
+    ]}
+  ]
+}

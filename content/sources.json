@@ -1,0 +1,20 @@
+{
+  "CP": "SOLAR_PROJECT_COMPLETE_PROPOSAL.md",
+  "AI": "SOLAR_AI_CLIENT_PROPOSAL.md",
+  "PG": "PROJECT_GUIDE.md",
+  "US": "USER_STORIES_SIMPLE_GUIDE.md",
+  "EG": "ELECTROLYSER_DASHBOARD_GUIDE.md",
+  "ED": "aeconet_Electrolyser_Operations_Dashboard.html",
+  "DR": "DevelopmentRequirement.docx",
+  "PL": "aeconet × HanuAI Solar Operations Platform.docx",
+  "CY": "aeconet_HanuAI_Cybersecurity_Package.docx",
+  "QU": "Questions HanuAI_selection CMMS components_Helpdesk_Cybersecurity.docx",
+  "SD": "HanuAI_Solar_Operations_Dashboard.html",
+  "CM": "aeconet_CMMS_Alarm_and_Site_Security.html",
+  "HD": "aeconet_Helpdesk_Service_Tool.html",
+  "SL": "aeconet_Solar_Park_Supplier_Library.csv",
+  "PY": "hanuai_pseudonymized_feed.py",
+  "VG": "index.html",
+  "F2": "02_hidden_losses_bar.png",
+  "F16": "16_loss_waterfall.png"
+}

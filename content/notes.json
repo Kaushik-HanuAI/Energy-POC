@@ -1,0 +1,14 @@
+{
+  "title": "Points to check in the source documents",
+  "intro": "While preparing this site we found places where the documents disagree or give no proof. The site shows the values as written.",
+  "items": [
+    {"title": "All plant figures are sample data", "text": "The solar sites, the electrolyser train, alarms, stock and prices are synthetic. Do not present them as real plant results.", "src": ["PG | 5. Practical Gaps & Production Readiness Checklist", "ED | Screen content: ai"]},
+    {"title": "Two different loss totals", "text": "One figure shows about 20% hidden loss with 4% soiling. The loss waterfall shows 25% with 6% soiling. The text says 10–25%. None of them names a source.", "src": ["F2 | Hidden losses bar", "F16 | Loss waterfall", "CP | 1.4 Why Real-Time Monitoring and Analytics Are Essential"]},
+    {"title": "Benefit targets have no evidence", "text": "+3–8% energy recovery and −40% repair time appear without a measurement or reference.", "src": ["CP | 8. Project Implementation Roadmap (Phases 1–9)", "CP | 9.3 Equipment-Level KPIs (Field & Asset Management)"]},
+    {"title": "INV-07 is described in two ways", "text": "Some passages say the inverter stopped. Others say it stays online at an output ratio of 0.722.", "src": ["CM | Screen content: seed", "AI | 2) Peer-Based Fault & String Imbalance Detection (Spotting Half-Broken Units)"]},
+    {"title": "Different spare-part stock for one fan", "text": "The complete proposal warns about parts that are out of stock, while the helpdesk prototype holds 3 of the SG-FAN-K07 kits. The SMA-FAN-C12 is the one with no stock.", "src": ["HD | Screen content: parts", "CP | 6. Predictive Maintenance & Spares Optimization"]},
+    {"title": "Suppliers are not approved yet", "text": "All 15 suppliers have the status Pending. Their products are candidates only.", "src": ["SL | aeconet Solar Park Supplier Library"]},
+    {"title": "Many pictures are placeholders", "text": "Several figures contain the text “Insert reference photo here”. Replace them before the proposal goes to a client.", "src": ["CP | 3. Solar Plant Components and Their Monitoring Parameters"]},
+    {"title": "Fuel-cell degradation is missing", "text": "No document explains it. The site says so instead of adding outside information.", "src": ["EG | 5. The 8 Plant Subsystems Inside \"Process & controls\""]}
+  ]
+}

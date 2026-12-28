@@ -1,0 +1,87 @@
+{
+  "id": "degradation", "title": "Degradation & Performance", "tone": "degradation",
+  "lead": "Why a plant produces less than it should, how much each cause matters, and how to notice it early.",
+  "sections": [
+    {"id": "meaning", "title": "What degradation means", "intro": "Degradation is a loss of performance. Some of it is permanent, some of it can be repaired.", "blocks": [
+      {"type": "table", "kind": "fact", "columns": ["", "Permanent ageing", "Recoverable loss"], "rows": [
+        ["What it is", "Materials wear out slowly and do not recover", "Something blocks or limits a healthy part"],
+        ["Examples", "Normal panel ageing, light-induced degradation", "Dust, a blown fuse, a dirty fan filter, a dirty sensor"],
+        ["What helps", "Track it against the warranty curve and plan replacement", "Clean, repair or recalibrate"],
+        ["How it shows", "A slow, steady trend over years", "A drop that ends after rain, cleaning or a repair"]], "note": "The two groups are our way of ordering the causes. The examples are from the document.", "src": ["CP | 5. Factors That Degrade Solar Power Plant Performance", "CP | 4.7 Plant Performance Analytics (PR, Specific Yield & Availability)", "CP | 8. Long-Term Performance Degradation Analysis"]},
+      {"type": "callout", "kind": "example", "text": "Think of a car. An ageing engine slowly loses power for good. A clogged air filter also costs power, but a new filter brings it back. A good workshop tells you which one it is, and so should the monitoring system.", "src": ["CP | 8. Long-Term Performance Degradation Analysis"]}
+    ]},
+    {"id": "where-energy-goes", "title": "Where the energy goes", "intro": "An illustration from the project documents: 100% of the possible yield becomes 75% at the meter.", "blocks": [
+      {"type": "waterfall", "kind": "sample", "title": "From possible yield to metered yield", "unit": "% of possible yield", "start": 100, "labels": ["Light angle (AOI)", "Soiling", "Temperature", "Panel degradation", "String imbalance", "Inverter clipping", "Cables and transformer", "Downtime", "Curtailment"], "values": [-2, -6, -3, -2, -4, -2, -2, -3, -1], "endLabel": "Metered", "src": ["F16 | Loss waterfall", "CP | 5. Factors That Degrade Solar Power Plant Performance"], "note": "Illustrative values. A real plant needs its own loss analysis."},
+      {"type": "bars", "kind": "sample", "horizontal": true, "title": "Losses that stay hidden without monitoring", "unit": "% of annual yield", "labels": ["String imbalance", "Soiling", "Inverter clipping", "Downtime", "Shading", "Sensor drift", "Curtailment"], "series": [{"name": "Loss", "data": [5, 4, 3, 3, 2, 2, 1]}], "src": ["F2 | Hidden losses bar", "CP | 1.4 Why Real-Time Monitoring and Analytics Are Essential"], "note": "Total about 20%. This is a separate illustration in the documents, so soiling and string values differ from the chart above."}
+    ]},
+    {"id": "solar-factors", "title": "The 22 causes in a solar plant", "intro": "Filter by group. Open a cause to see why it happens, how to detect it and what to do.", "blocks": [
+      {"type": "range", "kind": "fact", "title": "Typical size of the main losses", "unit": "%", "items": [
+        {"label": "PID, affected strings only", "low": 5, "high": 30}, {"label": "Dust and soiling, per year", "low": 2, "high": 10}, {"label": "High temperature, summer or dry sites", "low": 3, "high": 8}, {"label": "Poor maintenance", "low": 3, "high": 8}, {"label": "MPPT problems, affected channel", "low": 1, "high": 5}, {"label": "Light-induced degradation, once in year 1", "low": 1, "high": 3}, {"label": "Module mismatch", "low": 1, "high": 3}, {"label": "Inverter and clipping", "low": 1, "high": 3}, {"label": "Cables", "low": 1, "high": 3}, {"label": "Transformers", "low": 1, "high": 2}, {"label": "Normal panel ageing, per year", "low": 0.4, "high": 0.7}], "note": "The ranges apply to different things (the whole plant, one string, one channel, one year), so they must not be added together.", "src": ["CP | 5.1 Environmental Losses", "CP | 5.2 Electrical Losses", "CP | 5.4 Operational & Monitoring Losses"]},
+      {"type": "factors", "kind": "fact", "file": "CP", "groups": [
+        {"name": "Environment", "section": "5.1 Environmental Losses"}, {"name": "Electrical", "section": "5.2 Electrical Losses"}, {"name": "Mechanical", "section": "5.3 Mechanical & Material Losses"}, {"name": "Operations", "section": "5.4 Operational & Monitoring Losses"}, {"name": "Grid", "section": "5.5 Grid-Related Losses"}], "src": ["CP | 5. Factors That Degrade Solar Power Plant Performance"]}
+    ]},
+    {"id": "panel-ageing", "title": "How panels age", "intro": "Healthy panels lose 0.4–0.7% per year. More than 1.0% per year is a reason to check the warranty.", "blocks": [
+      {"type": "widget", "name": "aging", "kind": "derived", "calc": "Power after n years = 100% × (1 − yearly rate)ⁿ, after an optional first-year step", "data": {"low": 0.4, "high": 0.7, "alarm": 1.0, "years": 25}, "note": "The yearly rates are from the document. The 25-year curves are our calculation.", "src": ["CP | 3.1 Solar PV Modules / Panels", "CP | 5.2 Electrical Losses"]},
+      {"type": "callout", "kind": "example", "text": "A trend of −0.48% per year is better than a guarantee of −0.55% per year. If the measured trend were worse than the guarantee, the same chart would support a warranty claim.", "src": ["CP | 8. Long-Term Performance Degradation Analysis"]}
+    ]},
+    {"id": "heat", "title": "How heat lowers output", "intro": "Panels work best when they are cool. Move the slider to see the effect of panel temperature.", "blocks": [
+      {"type": "widget", "name": "temperature", "kind": "derived", "calc": "Loss = coefficient × (panel temperature − 25 °C)", "data": {"low": 0.3, "high": 0.45, "ref": 25}, "note": "The coefficients are from the document. The loss is our calculation for each temperature.", "src": ["CP | 5.1 Environmental Losses", "CP | 3.1 Solar PV Modules / Panels"]},
+      {"type": "cards", "kind": "fact", "items": [
+        {"title": "Temperature", "body": "Costs 3–8% in summer or dry climates. Very hot inverters also reduce their power to protect themselves."},
+        {"title": "Dust and rain", "body": "Dust costs 2–10% or more per year. Rain cleans panels, so the best cleaning day depends on the forecast."},
+        {"title": "Humidity", "body": "Above 85% humidity, moisture enters weak seals. This causes earth faults and speeds up PID and corrosion."},
+        {"title": "Wind and storms", "body": "Trackers turn flat above 15–20 m/s. Hail can crack glass."}], "src": ["CP | 5.1 Environmental Losses"]}
+    ]},
+    {"id": "inverters-and-more", "title": "Inverters and other equipment", "intro": "Electronics, transformers and batteries also age. Each has its own warning sign.", "blocks": [
+      {"type": "table", "kind": "fact", "columns": ["Equipment", "Healthy", "Warning sign", "Likely reason"], "rows": [
+        ["Inverter efficiency", "98.0%–99.0%", "Below 96%", "Ageing parts, dirty filters or low load"],
+        ["Inverter cabinet", "Below 65 °C", "Above 70 °C", "Failing fan or blocked filter"],
+        ["Cooling fan", "Normal speed", "Fan fault", "Overheating and reduced power at noon"],
+        ["Transformer oil", "Below 65–75 °C", "Above 85 °C", "High load, weak cooling, ageing insulation"],
+        ["Transformer gas test", "Below IEC 60599 limits", "Rising acetylene or hydrogen", "Early internal arcing"],
+        ["Battery health (SoH)", "Above 85%–90% in early life", "Drop of more than 3% per year", "Fast ageing"],
+        ["Battery cell spread", "Below 30–50 mV", "Above 100 mV", "One weak cell limits the rack"]], "src": ["CP | 3.5 Solar Inverters & MPPT Channels", "CP | 3.6 Step-Up Transformers", "CP | 3.14 Battery Energy Storage Systems (BESS — If Applicable)"]},
+      {"type": "bars", "kind": "sample", "title": "Inverter power on a sample day", "unit": "kW", "line": true, "labels": ["06:00", "07:30", "09:00", "10:30", "12:00", "13:30", "15:00", "16:30", "18:00"], "series": [{"name": "Unit sample", "data": [0, 24, 122, 238, 335, 274, 151, 35, 0]}, {"name": "Matched peer", "data": [0, 31, 143, 259, 336, 295, 181, 41, 0]}], "note": "Both reach nearly the same peak at noon, but the unit is lower during the rest of the day. A peak value alone would hide the loss.", "src": ["SD | Screen content: equipment view"]}
+    ]},
+    {"id": "stack", "title": "Electrolyser stack degradation", "intro": "A worn stack uses more electricity to make less hydrogen. Switch between the healthy state and the drift.", "blocks": [
+      {"type": "widget", "name": "stack", "kind": "sample", "src": ["EG | 6. How Efficiency & Fault Scenarios Work (5 Built-In Scenarios)", "EG | 7. Real-Life Example: Solar + Battery + Electrolyser Working Together", "ED | Screen content: scenarios"], "data": {"rows": [
+        {"label": "Plant power", "unit": "kW AC", "base": 1000, "drift": 1050, "bad": "up"}, {"label": "Stack power", "unit": "kW DC", "base": 850, "drift": 900, "bad": "up"},
+        {"label": "Hydrogen product", "unit": "kg/h", "base": 18, "drift": 17, "bad": "down"}, {"label": "Electricity per kg", "unit": "kWh/kg AC", "base": 55.56, "drift": 61.76, "bad": "up"},
+        {"label": "Stack energy per kg", "unit": "kWh/kg DC", "base": 45.95, "drift": 51.43, "bad": "up"}, {"label": "Plant efficiency (LHV)", "unit": "%", "base": 59.9, "drift": 53.9, "bad": "down"},
+        {"label": "Cell voltage", "unit": "V", "base": 1.86, "drift": 1.99, "bad": "up"}, {"label": "Cell voltage spread", "unit": "mV", "base": 28, "drift": 69, "bad": "up"}]}, "note": "Simulated values from the electrolyser prototype (alarm A-318)."},
+      {"type": "table", "kind": "fact", "title": "How to read the signs", "columns": ["Sign", "What it tells you"], "rows": [
+        ["Cell voltage rises", "Each kilogram of hydrogen needs more electricity."],
+        ["Voltage spread grows", "Some cells are weaker than others."],
+        ["Water conductivity rises", "Minerals reach the stack and can damage it."],
+        ["Compare at the same load and temperature", "Otherwise a different operating point can look like wear."]], "src": ["ED | Screen content: knowledge", "ED | Screen content: ai", "VG | Every Phenomenon Explained: How It Works, Why It Matters", "EG | 5. The 8 Plant Subsystems Inside \"Process & controls\""]},
+      {"type": "callout", "kind": "example", "text": "In the demo, the stack has run for 2,180 hours. When alarm A-318 appears, the team compares the values at the same load, checks the meters, and only then sends a crew with a cell voltage harness (part P-301).", "src": ["EG | 7. Real-Life Example: Solar + Battery + Electrolyser Working Together", "EG | 5. The 8 Plant Subsystems Inside \"Process & controls\"", "ED | Screen content: parts"]},
+      {"type": "callout", "kind": "gap", "text": "Fuel cells: the project documents do not describe fuel-cell degradation. They only mention “fuel-cell grade” as a hydrogen quality. This page therefore gives no fuel-cell values. Add a fuel-cell document to the library and it becomes searchable.", "src": ["EG | 5. The 8 Plant Subsystems Inside \"Process & controls\""]}
+    ]},
+    {"id": "plant-effect", "title": "What it does to the whole plant", "intro": "Small losses at one part become lost energy, lost money and a lower performance ratio.", "blocks": [
+      {"type": "flow", "kind": "sample", "src": ["CP | 1.4 Why Real-Time Monitoring and Analytics Are Essential", "PG | Step 1: Detecting an Anomaly (Asset Intelligence Dashboard)", "AI | 2) Peer-Based Fault & String Imbalance Detection (Spotting Half-Broken Units)"], "nodes": [
+        {"id": "a", "col": 0, "row": 0, "label": "Weak string", "sub": "10.7 A, not 12.4 A", "icon": "link", "how": "One string on MPPT 2 carries 13.7% less current than its neighbours."},
+        {"id": "b", "col": 1, "row": 0, "label": "Weak inverter", "sub": "Output ratio 0.722", "icon": "cpu", "how": "The inverter stays online, so no blackout alarm rings."},
+        {"id": "c", "col": 2, "row": 0, "label": "Weak site", "sub": "−4.8% to forecast", "icon": "factory", "how": "The site makes 4,380 MWh instead of 4,600 MWh in the month."},
+        {"id": "d", "col": 3, "row": 0, "label": "Lost income", "sub": "€13,860 in a month", "icon": "euro", "how": "220 MWh less at €63 per MWh."}],
+        "edges": [["a", "b"], ["b", "c"], ["c", "d"]], "note": "The string and the inverter explain only a part of the 220 MWh. The documents do not split the loss by cause."}
+    ]},
+    {"id": "monitoring", "title": "Finding degradation in historical data", "intro": "A trend is only useful after weather, dust and sensor errors are removed.", "blocks": [
+      {"type": "steps", "kind": "proposal", "src": ["CP | 8. Long-Term Performance Degradation Analysis", "CP | 7.5 Data Processing Flow Diagram", "CP | 4.10 Historical Data and Trend Analysis"], "items": [
+        {"title": "Collect", "body": "Two or more years of sunlight, temperature and energy data, plus cleaning and repair records."},
+        {"title": "Clean", "body": "Remove duplicates, stuck sensors, night values and hours with grid limits."},
+        {"title": "Normalise", "body": "Calculate a temperature-corrected performance ratio."},
+        {"title": "Compare year with year", "body": "Use the same season and clear, clean periods. This separates ageing from dust."},
+        {"title": "Act", "body": "Compare the yearly rate with the warranty curve and decide: watch, clean, repair or claim."}]},
+      {"type": "widget", "name": "trend", "kind": "derived", "calc": "Simulated monthly PR = 82% × ageing × soiling × season", "data": {"start": 82, "rate": 0.5, "months": 48, "soiling": 4}, "note": "Simulated, to show the method. It is not measured data from a plant.", "src": ["CP | 8. Long-Term Performance Degradation Analysis", "CP | 5.1 Environmental Losses", "CP | 10. Performance Ratio (PR) Prediction"]},
+      {"type": "callout", "kind": "example", "text": "The “fake-healthy” trap: real sunlight is 1,000 W/m², but the dusty sensor reads 800. The panels make 720 kW, which is 72% in reality. The dashboard shows 720 ÷ 800 = 90%. The plant looks great and loses money.", "src": ["AI | 1) AI Data Quality & Sensor Healing (Cleaning Dirty Numbers Before Calculating)"]}
+    ]},
+    {"id": "prediction", "title": "Predicting it with AI", "intro": "Four models from the proposal work on degradation. See the AI/ML page for all 16.", "blocks": [
+      {"type": "table", "kind": "proposal", "columns": ["Question", "Method", "Data needed", "Result on the screen"], "rows": [
+        ["How fast do the panels age?", "Year-over-year trend (STL, RdTools)", "18–24 months or more", "Yearly rate next to the warranty curve"],
+        ["When is cleaning worth it?", "Soiling rate and cost comparison", "PR, rain, cleaning cost, energy price", "Best cleaning window"],
+        ["Which inverter fails next?", "Random Forest or LightGBM on 7-day patterns", "Past fault codes and temperatures", "Warning 3–14 days before a trip"],
+        ["How long will a part last?", "Weibull or survival model", "Years of failure history", "Months of remaining life"]], "src": ["CP | 8. Long-Term Performance Degradation Analysis", "CP | 7. Panel Soiling Detection & Smart Cleaning Optimization", "CP | 4. Inverter Fault Prediction", "CP | 11. Remaining Useful Life (RUL) Estimation"]},
+      {"type": "callout", "kind": "assumption", "text": "A new plant has no history. In the first months the platform uses physics models and neighbour comparison. Degradation models follow when 12–24 months of clean data exist.", "src": ["CP | 12. Challenges, Risks, and Dependencies", "CP | 11.2 Phased Scope Boundaries (Initial vs. Future vs. Hardware-Dependent)"]}
+    ]}
+  ]
+}

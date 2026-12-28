@@ -1,0 +1,31 @@
+{
+  "name": "Power Plant Knowledge",
+  "tagline": "Documents, solution proposal and search",
+  "nav": [
+    {"href": "/", "label": "Overview", "icon": "home", "tone": "brand"},
+    {"href": "/documents/", "label": "Document Explorer", "icon": "folder", "tone": "docs"},
+    {"href": "/processes/", "label": "Technical Processes", "icon": "workflow", "tone": "docs"},
+    {"href": "/solution/", "label": "Power Plant Solution", "icon": "sun", "tone": "solution"},
+    {"href": "/degradation/", "label": "Degradation Analysis", "icon": "trend", "tone": "degradation"},
+    {"href": "/ai/", "label": "AI/ML Opportunities", "icon": "brain", "tone": "ai"},
+    {"href": "/search/", "label": "Document Search", "icon": "search", "tone": "search"}
+  ],
+  "questions": [
+    "Why does the efficiency of a solar power plant decrease over time?",
+    "What happens when the electrolyser stack loses efficiency?",
+    "How quickly must a critical alarm be acknowledged?",
+    "Which sensor problems can hide a real energy loss?",
+    "How is client data protected before it goes to a partner?",
+    "How does the battery earn money in the evening?"
+  ],
+  "categories": {
+    "Solar Plant": "How the solar sites are monitored and operated",
+    "Hydrogen": "Electrolyser operation, gas quality and storage",
+    "Equipment": "Suppliers, components and approval requirements",
+    "Operations": "Alarms, helpdesk, site access and daily roles",
+    "Degradation": "Put ageing studies, test reports and loss analyses here",
+    "Technical Reports": "Requirements, guides, security and code",
+    "Proposals": "Client proposals and roadmaps",
+    "Figures": "Pictures and diagrams used by the other documents"
+  }
+}

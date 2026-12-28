@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@theme {
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --color-ink: #14222e;
+  --color-soft: #51626f;
+  --color-faint: #6d7c87;
+  --color-line: #dbe3e7;
+  --color-page: #f4f7f8;
+  --color-card: #ffffff;
+  --color-deep: #10293a;
+  --color-brand: #17597a;
+  --color-docs: #1b64be;
+  --color-solution: #0b7350;
+  --color-degradation: #b04a12;
+  --color-ai: #5a3fd0;
+  --color-search: #0f6a78;
+}
+
+@layer base {
+  html { scroll-padding-top: 5.5rem; scroll-behavior: smooth; }
+  body { background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-docs); outline-offset: 2px; border-radius: 4px; }
+  .grid > * { min-width: 0; }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-card; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-card px-3 py-2 text-sm font-medium text-ink transition-colors hover:border-faint disabled:opacity-50; }
+  .btn-main { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-deep px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand disabled:opacity-50; }
+  .field { @apply w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink placeholder:text-faint; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-card px-2.5 py-1.5 text-sm text-soft transition-colors hover:border-faint hover:text-ink; }
+  .chip[aria-pressed="true"], .chip[data-state="active"], .chip[data-on="true"] { @apply border-deep bg-deep text-white; }
+}
+
+.reveal { animation: rise .45s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.skeleton { background: linear-gradient(90deg, #e7edf0 25%, #f1f5f6 50%, #e7edf0 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.hit { background: #fff3cf; box-shadow: 0 0 0 6px #fff3cf; border-radius: 3px; }
+.react-flow__attribution { display: none; }
+.react-flow__node { cursor: pointer; }
+.react-flow__node-zone { pointer-events: none !important; }
+.mermaid-box svg { max-width: 100%; min-width: 36rem; height: auto; margin: 0 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; }
+  * { animation: none !important; }
+  section > h2, section > p { break-after: avoid; }
+  section > div { break-before: avoid; }
+  .no-print { display: none !important; }
+  .card { break-inside: avoid; }
+  main { padding: 0 !important; margin: 0 !important; }
+}

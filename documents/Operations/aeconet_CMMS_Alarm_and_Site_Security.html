@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aeconet CMMS | Alarm and Site Security</title>
+<style>
+:root{color-scheme:light;--ink:#172a35;--muted:#4e626f;--nav:#10272d;--nav-hover:#244248;--accent:#006951;--lime:#d8fa99;--paper:#f3f7f6;--line:#d8e5e2;--white:#fff;--green:#def3e8;--warn:#fff0d9;--orange:#854414;--red:#a33531;--pink:#fbe6e4}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}button,input,select,textarea{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #347fa2;outline-offset:3px}h1,h2,h3,p{margin:0 0 8px}h1{font-size:clamp(29px,4vw,42px);line-height:1.13;letter-spacing:-.043em}h2{font-size:19px;line-height:1.3;letter-spacing:-.018em}h3{font-size:16px}.shell{min-height:100vh;display:grid;grid-template-columns:220px minmax(0,1fr)}aside{position:sticky;top:0;height:100dvh;background:var(--nav);color:#e4efea;padding:24px 16px}.brand{display:flex;align-items:center;gap:11px;margin:0 2px 25px}.brand i{background:var(--lime);font-style:normal;color:var(--nav);font-weight:850;font-size:23px;border-radius:10px;width:36px;height:36px;display:grid;place-items:center;flex:none}.brand strong{display:block;color:white;font-size:21px;line-height:1.15}.brand small{color:#bbcec9}.nav{display:grid;gap:5px}.nav button{padding:10px 12px;border:0;border-radius:8px;color:inherit;background:transparent;text-align:left;font-size:14px;font-weight:650}.nav button:hover,.nav button[aria-current=page]{background:var(--nav-hover);color:var(--lime)}.side-note{margin-top:24px;padding-top:14px;border-top:1px solid #375056;color:#b5cbc5;font-size:13px}.top{min-height:60px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px clamp(15px,3vw,38px);font-size:14px}.top .actions{margin:0}main{max-width:1450px;margin:auto;padding:25px clamp(15px,3vw,38px) 36px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px}.sub{color:var(--muted);margin:0}.small{color:var(--muted);font-size:13px}.mini{color:var(--muted);font-size:14px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:12px 0}.metric strong{display:block;font-size:clamp(23px,3vw,32px);line-height:1.24;letter-spacing:-.04em;margin:4px 0}.grid{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(300px,1fr);gap:13px;margin:13px 0}.equal{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{margin:13px 0}.actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0}.btn,input,select,textarea{padding:7px 10px;border:1px solid #bacdc7;border-radius:8px;background:white;color:var(--ink)}.btn{font-size:14px;font-weight:650}.btn:hover{background:#e9f4ed}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.primary:hover{background:#004e3b}.btn.active{background:var(--green);border-color:#9fc6b2}.link{border:0;background:none;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0;text-align:left}.tag{display:inline-block;font-size:13px;font-weight:670;padding:3px 8px;border-radius:100px;background:var(--green);color:#215849;white-space:nowrap}.tag.neutral{background:#edf2f2;color:#435962}.tag.warn{background:var(--warn);color:var(--orange)}.tag.bad{background:var(--pink);color:var(--red)}.field{display:grid;gap:4px;font-size:14px;font-weight:650;min-width:0}.field :is(input,textarea,select){width:100%;min-width:0;font-size:14px;font-weight:400}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin:10px 0}.scroller{overflow:auto}table{width:100%;font-size:14px;border-collapse:collapse;text-align:left}th,td{border-bottom:1px solid #e6eeeb;padding:8px;vertical-align:top}th{background:#f2f7f4;color:#415963;font-size:13px;white-space:nowrap}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f7fbf9}.note{border-left:3px solid #79bb9f;background:#edf7f1;border-radius:4px;padding:9px 11px;margin:10px 0;font-size:14px}.note.warn{border-color:#dfae70;background:var(--warn)}.note p:last-child{margin:0}.status{border:1px solid #b2d8be;background:#e6f4ea;padding:9px 11px;margin:0 0 11px;border-radius:8px}.status.error{background:var(--warn);border-color:#e2bf8e}.status:empty{display:none}.process{list-style:none;padding:0;margin:11px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.process li{position:relative;font-size:13px;border:1px solid var(--line);background:#f6faf8;border-radius:8px;padding:9px 8px;min-width:0}.process li:not(:last-child)::after{content:'';position:absolute;top:50%;right:-13px;width:12px;border-top:1px solid #8eaca2}.process li strong,.process li span{display:block}.process li.current{border-color:#77b89c;background:#ddf2e7}.process li.current strong{color:var(--accent)}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:9px 0;font-size:14px}.details dt{color:var(--muted);font-size:13px}.details dd{margin:0;overflow-wrap:anywhere}.history{font-size:13px;padding-left:17px;margin:7px 0}.history li{margin:4px 0}.mono{font-variant-numeric:tabular-nums;white-space:nowrap}.foot{border-top:1px solid var(--line);margin-top:18px;padding-top:10px;font-size:13px;color:var(--muted)}dialog{width:min(95vw,620px);max-height:90vh}dialog::backdrop{background:#0b242b88}.check{margin:9px 0;display:flex;align-items:flex-start;gap:8px;font-size:14px}.check input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent)}.wrap{overflow-wrap:anywhere;white-space:pre-wrap}
+@media(max-width:1000px){.shell{grid-template-columns:175px minmax(0,1fr)}.grid{grid-template-columns:1fr}}@media(max-width:690px){.shell{display:block}aside{height:auto;position:static;padding:11px}.brand{margin-bottom:8px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.side-note{display:none}.hero{align-items:flex-start;flex-direction:column}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.process{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.process li::after{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside><div class="brand"><i aria-hidden="true">a</i><div><strong>aeconet</strong><small>CMMS Operations</small></div></div><nav id="nav" class="nav" aria-label="CMMS boards"></nav><div class="side-note">Solar + battery demo site</div></aside>
+<div>
+<header class="top"><strong id="crumb">Operations / Alarm management</strong><div class="actions"><span class="tag neutral">Synthetic data</span><label for="actor">Demo role</label><select id="actor"><option>Helpdesk</option><option>Own service crew</option><option>External service crew</option><option>Site operator</option><option>Security desk</option></select></div></header>
+<main id="main"><h1>CMMS Operations</h1><noscript>Enable JavaScript to use the offline demo.</noscript></main>
+</div></div>
+<dialog id="modal" class="card" aria-labelledby="modalHeading"></dialog>
+<script>
+'use strict';
+const assets=[
+ {id:'INV-07',name:'Sungrow SG350HX',zone:'PV block A',owner:'Solar O&M',limit:340},
+ {id:'INV-12',name:'SMA Sunny Central UP',zone:'PV block B',owner:'Solar O&M',limit:4600},
+ {id:'BESS-03',name:'Battery rack 03',zone:'BESS compound',owner:'Storage O&M',limit:2000},
+ {id:'GW-01',name:'Monitoring gateway',zone:'Control room',owner:'SCADA support',limit:0},
+ {id:'CAM-04',name:'North fence camera',zone:'North fence',owner:'Security systems',limit:0},
+ {id:'GATE-01',name:'Main gate access controller',zone:'Main gate',owner:'Security systems',limit:0}
+];
+const crews=['Own service crew','External service crew'];
+const zones=['Main gate','North fence','PV block A','PV block B','BESS compound','Control room'];
+const people=['Visitor','Own service crew','External service crew','Site operator'];
+const priorities=['P1 · Critical','P2 · Degraded','P3 · Routine'];
+const names={alarm:'Alarm management',security:'Site security & access'};
+const alarmSteps=['Reported','Acknowledged','Dispatched','Repair in progress','Restored','Verified closed'];
+const securitySteps=['Detected','Triaged','Responding','Closed'];
+const accessSteps=['Requested','Approved','On site','Checked out'];
+const key='aeconet-cmms-operations-demo-v1';
+const stamp=()=>Date.now();
+const seedTime=stamp();
+const ago=m=>seedTime-m*60000;
+const entry=(t,by,what)=>({t,by,what});
+const seed={
+ alarms:[
+  {id:'AL-1001',asset:'INV-07',title:'Inverter stopped producing',priority:priorities[0],source:'SCADA',stage:0,opened:ago(22),outage:ago(22),impact:210,restored:null,helpdesk:'',work:'',crew:'',labor:0,rate:0,parts:0,travel:0,note:'',history:[entry(ago(22),'SCADA','Inverter stopped producing')]},
+  {id:'AL-1002',asset:'BESS-03',title:'Cooling alarm and limited output',priority:priorities[1],source:'BMS',stage:3,opened:ago(105),ack:ago(99),outage:ago(105),impact:90,restored:null,helpdesk:'HD-1002',work:'WO-1002',crew:'External service crew',assignee:'Storage service partner',labor:1.25,rate:110,parts:0,travel:65,note:'OEM support requested. Planned field inspection on arrival.',history:[entry(ago(105),'BMS','Alarm opened'),entry(ago(99),'Helpdesk','Acknowledged'),entry(ago(88),'Helpdesk','Dispatched to storage service partner'),entry(ago(75),'External service crew','Repair started')]},
+  {id:'AL-1003',asset:'GW-01',title:'Telemetry gap',priority:priorities[2],source:'Gateway',stage:5,opened:ago(425),ack:ago(420),outage:null,impact:0,restored:ago(365),helpdesk:'HD-1003',work:'WO-1003',crew:'Own service crew',assignee:'SCADA O&M',labor:1,rate:65,parts:0,travel:0,note:'Verified telemetry resumed. No production loss attributed.',history:[entry(ago(425),'Gateway','Alarm opened'),entry(ago(420),'Helpdesk','Acknowledged'),entry(ago(365),'Own service crew','Telemetry restored'),entry(ago(350),'Site operator','Closure verified')]}
+ ],
+ security:[
+  {id:'SE-1001',device:'RAD-02',zone:'North fence',title:'Radar movement pending visual review',type:'Perimeter',sev:'High',stage:0,opened:ago(7),response:'',linked:'',history:[entry(ago(7),'Radar','Movement reported')]},
+  {id:'SE-1002',device:'CAM-04',zone:'North fence',title:'Camera heartbeat missing',type:'Camera health',sev:'Medium',stage:1,opened:ago(41),response:'Camera outage confirmed by security desk.',linked:'',history:[entry(ago(41),'Video management','Camera health event'),entry(ago(35),'Security desk','Camera outage confirmed')]},
+  {id:'SE-1003',device:'GATE-01',zone:'Main gate',title:'Gate held open',type:'Access control',sev:'Medium',stage:3,opened:ago(170),response:'Gate returned to normal. Delivery record checked.',linked:'',history:[entry(ago(170),'Gate controller','Held-open event'),entry(ago(151),'Security desk','Gate returned to normal')]}
+ ],
+ passes:[
+  {id:'AC-1001',holder:'External storage technician',kind:'External service crew',sponsor:'Site operator',zones:['Main gate','BESS compound'],start:ago(45),end:seedTime+3*3600000,stage:1,ref:'WO-1002',history:[entry(ago(48),'Security desk','Access approved for assigned work order')]},
+  {id:'AC-1002',holder:'Site operator shift A',kind:'Site operator',sponsor:'Operations lead',zones:['Main gate','Control room','PV block A'],start:ago(170),end:seedTime+4*3600000,stage:2,ref:'Shift A',inAt:ago(150),history:[entry(ago(160),'Security desk','Shift authorization approved'),entry(ago(150),'Security desk','Checked in at main gate')]}
+ ]
+};
+let db,persistent=true;
+try{const saved=localStorage.getItem(key);db=saved?JSON.parse(saved):structuredClone(seed);}catch{db=structuredClone(seed);persistent=false;}
+const state={view:'alarm',actor:'Helpdesk',alarmId:'AL-1001',securityId:'SE-1001',passId:'AC-1001',alarmFilter:'All stages',crewFilter:'All crews',securityFilter:'All types',notice:''};
+const $=s=>document.querySelector(s);
+const val=id=>document.getElementById(id).value.trim();
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const amt=new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR',maximumFractionDigits:2});
+const num=(n,d=1)=>n.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+const date=t=>t==null?'—':new Date(t).toLocaleString('en-GB',{timeZone:'UTC',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' UTC';
+const datetime=t=>new Date(t).toISOString().slice(0,16);
+const elapsed=(from,to=stamp())=>from==null?0:Math.max(0,(to-from)/3600000);
+const duration=h=>h>=1?num(h)+' h':Math.round(h*60)+' min';
+const asset=id=>assets.find(x=>x.id===id);
+const get=(list,id)=>list.find(x=>x.id===id);
+const counter=(prefix,list)=>prefix+String(Math.max(1000,...list.map(x=>+x.id.split('-').at(-1)))+1);
+const record=(o,text,t=stamp())=>o.history.push(entry(t,state.actor,text));
+function save(){try{localStorage.setItem(key,JSON.stringify(db));}catch{persistent=false;}}
+const button=(caption,action,cl='btn')=>`<button type="button" class="${cl}" data-action="${esc(action)}">${esc(caption)}</button>`;
+const tag=(text,cl='')=>`<span class="tag ${cl}">${esc(text)}</span>`;
+const card=(title,body,note='')=>`<section class="card"><h2>${esc(title)}</h2>${note?`<p class="mini">${esc(note)}</p>`:''}${body}</section>`;
+const hero=(title,sub,extras='')=>`<div class="hero"><div><h1>${esc(title)}</h1><p class="sub">${esc(sub)}</p></div><div class="actions">${extras}</div></div>`;
+const metric=(label,v,note)=>`<div class="card metric"><span class="mini">${esc(label)}</span><strong>${esc(v)}</strong><span class="small">${esc(note)}</span></div>`;
+const table=(label,headers,rows)=>`<div class="scroller"><table aria-label="${esc(label)}"><thead><tr>${headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}">No matching records.</td></tr>`}</tbody></table></div>`;
+const field=(label,id,value='',attrs='')=>`<label class="field">${esc(label)}<input id="${id}" value="${esc(value)}" ${attrs}></label>`;
+const select=(label,id,opts,value='')=>`<label class="field">${esc(label)}<select id="${id}">${opts.map(o=>{const [k,v]=Array.isArray(o)?o:[o,o];return `<option value="${esc(k)}" ${k===value?'selected':''}>${esc(v)}</option>`;}).join('')}</select></label>`;
+const area=(label,id,value='',attr='')=>`<label class="field">${esc(label)}<textarea id="${id}" rows="3" ${attr}>${esc(value)}</textarea></label>`;
+const pairs=rows=>`<dl class="details">${rows.map(([t,v])=>`<div><dt>${esc(t)}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const timeline=o=>`<details class="wide"><summary>Activity history</summary><ol class="history">${o.history.map(x=>`<li>${esc(date(x.t))} · ${esc(x.by)} · ${esc(x.what)}</li>`).join('')}</ol></details>`;
+const flow=(steps,active)=>`<ol class="process">${steps.map(([t,v],i)=>`<li ${i===active?'class="current" aria-current="step"':''}><strong>${esc(t)}</strong><span>${esc(v)}</span></li>`).join('')}</ol>`;
+const cost=a=>a.labor*a.rate+a.parts+a.travel;
+const outageHours=a=>elapsed(a.outage,a.restored??stamp());
+const availabilityLabel=a=>a.outage==null?'No outage recorded':a.restored?'Restored':'Outage ongoing';
+function assetDowntime(alarms,now=stamp()){
+ const intervals=alarms.filter(a=>a.outage!=null).map(a=>[a.outage,a.restored??now]).sort((a,b)=>a[0]-b[0]);
+ let hours=0, end=0;
+ for(const [start,stop] of intervals){
+  hours+=elapsed(Math.max(start,end),stop);
+  end=Math.max(end,stop);
+ }
+ return hours;
+}
+const acknowledgementTarget=a=>[15,60,240][priorities.indexOf(a.priority)];
+function slaLabel(a){
+ const limit=acknowledgementTarget(a);
+ const late=elapsed(a.opened,a.ack??stamp())*60>limit;
+ return tag(late?(a.ack?'Target missed':'Overdue'):a.ack?'Within target':'Awaiting acknowledgement',late?'warn':'neutral');
+}
+const loss=a=>outageHours(a)*a.impact/1000;
+const alarmActions=[
+ ['Acknowledge + open Helpdesk case','ack','Helpdesk'],
+ ['Assign and dispatch crew','dispatch','Helpdesk'],
+ ['Start work','start','Crew'],
+ ['Record restoration','restore','Crew'],
+ ['Verify and close','close','Site operator'],
+];
+const canAlarm=a=>a.stage<5&&(alarmActions[a.stage][2]==='Crew'?state.actor===a.crew:state.actor===alarmActions[a.stage][2]);
+const alarmVisible=a=>state.actor!=='External service crew'||a.crew===state.actor;
+function alarmDetail(a){
+ if(!a)return card('Alarm details','<p>Select an alarm from the queue.</p>');
+ const next=alarmActions[a.stage];
+ const facts=[['Asset',esc(a.asset+' · '+asset(a.asset).name)],['Priority',tag(a.priority,a.priority===priorities[0]?'bad':'warn')],['Helpdesk case',esc(a.helpdesk||'Pending intake')],['Work order',esc(a.work||'Pending dispatch')],['Responsibility',esc(a.assignee||'Helpdesk queue')],['Crew type',esc(a.crew||'Unassigned')],['Alarm received',esc(date(a.opened))],['Acknowledgement',`${a.ack?esc(duration(elapsed(a.opened,a.ack))):'Pending'} · ${acknowledgementTarget(a)} min target<br>${slaLabel(a)}`],['Work started',esc(date(a.started))],['Restored at',esc(date(a.restored))],['Equipment outage',esc(availabilityLabel(a))],['Outage time',a.outage==null?'—':esc(duration(outageHours(a)))],['Lost energy estimate',esc(num(loss(a),2)+' MWh')],['Recorded work cost',esc(amt.format(cost(a)))]];
+ return card(a.id+' · '+a.title,pairs(facts)+
+  `<div class="note"><p class="wrap">${esc(a.note||'No repair or verification notes yet.')}</p></div><div class="actions">
+  ${canAlarm(a)?button(next[0],'alarmstep:'+a.id,'btn primary'):next?`<span class="mini">Next action · ${esc(next[2]==='Crew'?a.crew:next[2])}</span>`:tag('Verified closed')}
+  </div><div class="actions">${a.work&&a.stage<5&&['Helpdesk','Site operator',a.crew].includes(state.actor)?button('Update labor and cost','cost:'+a.id):''}
+  ${a.work&&a.stage<5&&a.crew==='External service crew'&&['Helpdesk','Site operator','Security desk'].includes(state.actor)?button('Request crew site access','crewpass:'+a.id):''}</div>${timeline(a)}`,'Source · '+a.source+' · '+alarmSteps[a.stage]);
+}
+function alarmView(){
+ const visible=db.alarms.filter(alarmVisible);
+ const list=visible.filter(a=>(state.alarmFilter==='All stages'||alarmSteps[a.stage]===state.alarmFilter)&&(state.crewFilter==='All crews'||(a.crew||'Unassigned')===state.crewFilter));
+ const a=get(visible,state.alarmId);
+ const open=visible.filter(x=>x.stage<5);
+ const classFor=s=>s===priorities[0]?'bad':s===priorities[1]?'warn':'neutral';
+ const total=assets.reduce((n,d)=>n+assetDowntime(visible.filter(a=>a.asset===d.id)),0);
+ return hero('Alarm and downtime management','From alarm validation to crew dispatch, repair and verified restoration',(state.actor==='Helpdesk'?button('Log alarm','newalarm','btn primary'):'')+button('Refresh clocks','refresh'))+
+ `<div class="kpis">${metric('Open alarms',open.length,'Includes restored cases awaiting verification')}${metric('Equipment outages',new Set(visible.filter(x=>x.outage!=null&&!x.restored).map(x=>x.asset)).size,'Active equipment interruptions')}${metric('Accumulated downtime',num(total)+' asset-hours','Overlapping events merged per asset')}${metric('Recorded work cost',amt.format(visible.reduce((n,x)=>n+cost(x),0)),'Labor, parts and travel · excludes lost production')}</div>
+ ${card('Service response workflow',flow([['Alarm','SCADA, BMS or manual'],['Helpdesk','Validate and acknowledge'],['Dispatch','Own or external crew'],['Repair','Capture work and restoration'],['Verification','Site operator confirms']],a?Math.min(a.stage,4):-1))}
+ <div class="grid">${card('Alarm queue',`<div class="fields">${select('Stage','alarmFilter',['All stages',...alarmSteps],state.alarmFilter)}${select('Crew','crewFilter',['All crews','Unassigned',...crews],state.crewFilter)}</div>`+table('Alarm queue',['Alarm','Equipment','Priority','Stage','Crew'],list.map(x=>[button(x.id+' · '+x.title,'alarm:'+x.id,'link'),esc(x.asset),tag(x.priority,classFor(x.priority)),esc(alarmSteps[x.stage])+(x.stage===0?'<br>'+slaLabel(x):''),esc(x.crew||'—')])))}${alarmDetail(a)}</div>
+ ${card('Equipment service record',table('Asset service history',['Equipment','Area','Owner','Open cases','Downtime','Recorded cost'],assets.filter(x=>state.actor!=='External service crew'||visible.some(y=>y.asset===x.id)).map(x=>{const rel=visible.filter(y=>y.asset===x.id);return [esc(x.id)+'<br><span class="small">'+esc(x.name)+'</span>',esc(x.zone),esc(x.owner),esc(rel.filter(y=>y.stage<5).length),esc(num(assetDowntime(rel))+' h'),esc(amt.format(rel.reduce((n,y)=>n+cost(y),0)))];})),'Demo history. Lost energy uses the estimated affected kW × outage hours and is tracked separately from work cost.')}`;
+}
+const securityTypes=['Perimeter','Camera health','Access control','Patrol / other'];
+const devices=[
+ ['RAD-02','Perimeter radar','North fence','Online'],
+ ['CAM-04','PTZ camera','North fence','Offline'],
+ ['CAM-01','Gate camera','Main gate','Online'],
+ ['GATE-01','Badge and access controller','Main gate','Online'],
+ ['VMS-01','Video management system','Control room','Online']
+];
+function deviceStatus(device){
+ const reports=db.security.filter(s=>s.device===device[0]&&s.type==='Camera health');
+ const latest=reports.sort((a,b)=>b.opened-a.opened)[0];
+ if(latest)return latest.stage===3?(latest.technicalRestored?'Online':'Verify device'): 'Attention required';
+ return device[3];
+}
+const eligible=p=>p.stage===1&&stamp()>=p.start&&stamp()<p.end;
+const passStatus=p=>p.stage===4?'Revoked':p.stage===2&&stamp()>=p.end?'On site · overstay':p.stage<2&&stamp()>=p.end?'Expired':accessSteps[p.stage];
+const canViewSecurity=()=>state.actor!=='External service crew';
+const canSeePass=p=>canViewSecurity()||p.kind===state.actor&&db.alarms.some(a=>a.work===p.ref&&a.crew===state.actor);
+function passPanel(p){
+ if(!p)return card('Access record','<p>Select a visitor, crew or operator.</p>');
+ const desk=state.actor==='Security desk';
+ let controls='';
+ if(desk){
+  if(p.stage===0&&stamp()<p.end)controls+=button('Approve authorization','passstep:'+p.id,'btn primary');
+  if(eligible(p))controls+=button('Record gate check-in','passstep:'+p.id,'btn primary');
+  if(p.stage===2)controls+=button('Record check-out','passstep:'+p.id,'btn primary')+button('Log zone checkpoint','checkpoint:'+p.id);
+  if(p.stage<2)controls+=button('Revoke pass','revoke:'+p.id);
+ }
+ return card(p.id+' · '+p.holder,
+  pairs([['Category',esc(p.kind)],['Status',tag(passStatus(p),stamp()>=p.end&&p.stage<3?'warn':'')],['Sponsor',esc(p.sponsor)],['Work order or visit',esc(p.ref)],['Authorized zones',esc(p.zones.join(', '))],['Valid from',esc(date(p.start))],['Expires',esc(date(p.end))],['Checked in',esc(date(p.inAt))],['Checked out',esc(date(p.outAt))],['Time on site',p.inAt?esc(duration(elapsed(p.inAt,p.outAt??stamp()))):'—']])+
+  (p.stage===1&&stamp()<p.start?'<p class="mini">Check-in becomes available at the approved start time.</p>':'')+
+  `<div class="actions">${controls}</div>${timeline(p)}`);
+}
+function securityDetail(s){
+ if(!s)return card('Incident details','<p>Select a security incident.</p>');
+ const desk=state.actor==='Security desk';
+ return card(s.id+' · '+s.title,
+  pairs([['Status',tag(securitySteps[s.stage],s.stage===3?'':'warn')],['Detected',esc(date(s.opened))],['Signal',esc(s.type)],['Device and zone',esc(s.device+' · '+s.zone)],['Priority',esc(s.sev)],['Technical link',esc(s.linked||'—')]])+
+  `<div class="note"><p class="wrap">${esc(s.response||'Awaiting operator verification.')}</p></div><div class="actions">
+  ${desk&&s.stage<3?button(['Triage incident','Record response','Close incident'][s.stage],'secstep:'+s.id,'btn primary'):''}
+  ${desk&&s.stage>0&&s.stage<3&&['Camera health','Access control'].includes(s.type)&&asset(s.device)&&!s.linked?button('Send fault to Helpdesk','seclink:'+s.id):''}
+  ${s.linked?button('Open linked alarm','linked:'+s.linked):''}</div>${timeline(s)}`);
+}
+function securityView(){
+ const visible=db.passes.filter(canSeePass);
+ const p=get(visible,state.passId);
+ const can=canViewSecurity();
+ const reports=can?db.security.filter(s=>state.securityFilter==='All types'||s.type===state.securityFilter):[];
+ const s=can?get(db.security,state.securityId):null;
+ const securityDesk=state.actor==='Security desk';
+ return hero('Site security and access','Perimeter events, camera health and site access from arrival to check-out',
+  ['Security desk','Helpdesk','Site operator'].includes(state.actor)?button('Request site access','newpass','btn primary'):'')+
+  `<div class="kpis">${metric('Open security incidents',can?db.security.filter(s=>s.stage<3).length:'—','Perimeter, surveillance and access events')}${metric('People on site',visible.filter(x=>x.stage===2).length,'Checked in without check-out')}${metric('Awaiting approval',visible.filter(x=>x.stage===0&&stamp()<x.end).length,'Valid access requests')}${metric('Overstays',visible.filter(x=>x.stage===2&&stamp()>=x.end).length,'On site after authorization expiry')}</div>
+  ${card('Perimeter and incident workflow',flow([['Detect','Radar, camera, gate or patrol'],['Verify','Security desk classifies'],['Respond','Coordinate site action'],['Close','Document result and follow-up']],s?.stage??-1))}
+  ${can?`<div class="grid">${card('Security incident queue',`<div class="actions">${select('Event type','securityFilter',['All types',...securityTypes],state.securityFilter)}${securityDesk?button('Log security incident','newsecurity'):''}</div>`+table('Security incidents',['Incident','Zone','Priority','Stage'],reports.map(x=>[button(x.id+' · '+x.title,'security:'+x.id,'link'),esc(x.zone),tag(x.sev,x.sev==='High'?'bad':'neutral'),esc(securitySteps[x.stage])])))}${securityDetail(s)}</div>
+  ${card('Perimeter, camera and access equipment',table('Security device status',['Device','Function','Zone','Demo status'],devices.map(x=>[esc(x[0]),esc(x[1]),esc(x[2]),tag(deviceStatus(x),deviceStatus(x)==='Online'?'':'warn')])))}`:'<div class="note">External crew view shows access authorizations linked to assigned work orders.</div>'}
+  <div class="wide">${card('Site access workflow',flow([['Request','Named holder and sponsor'],['Approve','Zone and time restriction'],['Check in','Verify identity at gate'],['Track','Authorized zones and time on site'],['Check out','Close visit or escalate overstay']],p?(p.stage===2?3:p.stage===3?4:p.stage===4?-1:p.stage):-1))}</div>
+  <div class="grid">${card('Visitor, crew and operator register',table('Site access records',['Pass','Holder type','Authorized zones','Status'],visible.map(x=>[button(x.id+' · '+x.holder,'pass:'+x.id,'link'),esc(x.kind),esc(x.zones.join(', ')),tag(passStatus(x),stamp()>=x.end&&x.stage<3?'warn':'neutral')])))}${passPanel(p)}</div>`;
+}
+function render(focus=false){
+ const msg=state.notice;state.notice='';
+ $('#actor').value=state.actor;
+ $('#crumb').textContent='Operations / '+names[state.view];
+ $('#nav').innerHTML=Object.entries(names).map(([v,n])=>`<button data-action="go:${v}" ${state.view===v?'aria-current="page"':''}>${esc(n)}</button>`).join('');
+ $('#main').innerHTML=`<div role="status" class="status ${msg.startsWith('Unable')?'error':''}">${esc(msg)}</div>`+
+  (state.view==='alarm'?alarmView():securityView())+
+  `<footer class="foot">Offline demonstration · All timestamps in UTC · ${persistent?'Changes are stored in this browser.':'Changes last for this session.'} The role selector is a demo. No live Helpdesk, camera, access or dispatch systems are connected.</footer>`;
+ if(focus){const h=$('#main h1');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function say(msg){state.notice=msg;render();}
+function openModal(title,form,body,verb){
+ const dialog=$('#modal');
+ dialog.innerHTML=`<h2 id="modalHeading">${esc(title)}</h2><form id="${form}">${body}<div class="actions"><button class="btn primary">${esc(verb)}</button>${button('Cancel','cancel')}</div></form>`;
+ dialog.showModal();
+}
+const hidden=(id,value)=>`<input type="hidden" id="${id}" value="${esc(value)}">`;
+const numeric=(label,id,v,max=1000000)=>field(label,id,v,`type="number" step="any" min="0" max="${max}" required`);
+const assetOptions=assets.map(x=>[x.id,x.id+' · '+x.name]);
+function newAlarm(data,t=stamp()){
+ const a={id:counter('AL-',db.alarms),stage:0,opened:t,restored:null,helpdesk:'',work:'',crew:'',labor:0,rate:0,parts:0,travel:0,note:'',...data};
+ a.history=[entry(t,state.actor,a.title)];db.alarms.unshift(a);return a;
+}
+function stepAlarm(a){
+ if(!a||!canAlarm(a))return;
+ if(a.stage===0){
+  a.ack=stamp();a.helpdesk='HD-'+a.id.split('-')[1];a.stage++;
+  record(a,'Acknowledged and routed to Helpdesk case '+a.helpdesk);save();
+  return say(a.helpdesk+' opened in the demo queue.');
+ }
+ if(a.stage===1)return openModal('Dispatch service crew','dispatchForm',hidden('alarmID',a.id)+`<div class="fields">${select('Crew type','assignCrew',crews,crews[0])}${field('Assigned person or company','assignee','','required maxlength="100"')}</div>`+area('Dispatch scope','dispatchNote','','required maxlength="600"'),'Dispatch and open work order');
+ if(a.stage===2){
+  a.stage++;a.started=stamp();record(a,'Crew started work');save();return say(a.work+' is in progress.');
+ }
+ if(a.stage===3)return openModal('Record restoration','restoreForm',hidden('alarmID',a.id)+area('Repair outcome and restoration evidence','restoreNote','','required maxlength="900"'),'Restore asset');
+ return openModal('Verify restoration','verifyForm',hidden('alarmID',a.id)+area('Verification and follow-up','verifyNote','','required maxlength="900"'),'Verify and close');
+}
+function newPass(a){
+ const now=stamp();
+ const z=a?asset(a.asset).zone:'Main gate';
+ openModal('Request site access','passForm',
+  `<div class="fields">${field('Holder or crew name','holder',a?.assignee??'','required maxlength="100"')}${select('Holder type','holderType',people,a?.crew??people[0])}${field('Sponsor','sponsor','','required maxlength="100"')}${field('Work order or visit reference','visit',a?.work??'','required maxlength="100"')}${field('Valid from (UTC)','accessStart',datetime(now-60000),'type="datetime-local" required')}${field('Expires (UTC)','accessEnd',datetime(now+4*3600000),'type="datetime-local" required')}</div>
+  <fieldset><legend>Authorized zones</legend>${zones.map(v=>`<label class="check"><input type="checkbox" name="zone" value="${esc(v)}" ${v==='Main gate'||v===z?'checked':''}>${esc(v)}</label>`).join('')}</fieldset>`,'Submit access request');
+}
+function handlePass(p){
+ if(!p||state.actor!=='Security desk')return;
+ const t=stamp();
+ if(p.stage===0&&t<p.end){p.stage=1;record(p,'Approved named holder, zones and time window',t);}
+ else if(eligible(p)){p.stage=2;p.inAt=t;record(p,'Identity confirmed and checked in at main gate',t);}
+ else if(p.stage===2){p.stage=3;p.outAt=t;record(p,'Checked out and access window closed',t);}
+ else return say('Unable to proceed. Check the approval and access time window.');
+ save();return say(p.id+' · '+passStatus(p));
+}
+const parseUTC=id=>Date.parse(val(id)+'Z');
+function validText(...ids){return ids.every(id=>val(id));}
+$('#actor').addEventListener('change',e=>{state.actor=e.target.value;render();$('#actor').focus();});
+document.addEventListener('change',e=>{
+ const id=e.target.id;
+ if(['alarmFilter','crewFilter','securityFilter'].includes(id)){state[id]=e.target.value;render();document.getElementById(id)?.focus();}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');
+ if(!b)return;
+ const [action,id]=b.dataset.action.split(':');
+ const a=get(db.alarms,id),s=get(db.security,id),p=get(db.passes,id);
+ switch(action){
+  case 'go':state.view=id;return render(true);
+  case 'refresh':return render();
+  case 'alarm':state.alarmId=id;return render();
+  case 'security':state.securityId=id;return render();
+  case 'pass':state.passId=id;return render();
+  case 'cancel':return $('#modal').close();
+  case 'linked':state.alarmId=id;state.view='alarm';return render(true);
+  case 'newalarm':
+   if(state.actor!=='Helpdesk')return;
+   return openModal('Log an equipment alarm','alarmForm',`<div class="fields">${select('Equipment','alarmAsset',assetOptions,assets[0].id)}${select('Priority','alarmPriority',priorities,priorities[2])}${select('Source','alarmSource',['SCADA','BMS','Helpdesk','Security desk','Operator'],'Helpdesk')}${field('Alarm description','alarmTitle','','required maxlength="120"')}${numeric('Estimated affected power (kW)','alarmImpact',0,100000)}</div><label class="check"><input type="checkbox" id="hasOutage">Record an equipment outage starting now.</label>`,'Log alarm');
+  case 'alarmstep':return stepAlarm(a);
+  case 'cost':
+   if(!a?.work||!['Helpdesk','Site operator',a.crew].includes(state.actor)||a.stage===5)return;
+   return openModal('Record work cost','costForm',hidden('alarmID',a.id)+`<div class="fields">${numeric('Labor hours','labor',a.labor,10000)}${numeric('Labor rate (€/h)','rate',a.rate,10000)}${numeric('Parts (€)','parts',a.parts)}${numeric('Travel and callout (€)','travel',a.travel)}</div><p class="mini">Enter cumulative cost for this work order. The log records each change.</p>`,'Update cost');
+  case 'crewpass':
+   if(!a?.work||!['Helpdesk','Site operator','Security desk'].includes(state.actor)||(a.crew!=='External service crew')||a.stage===5)return;
+   return newPass(a);
+  case 'newpass':if(['Helpdesk','Site operator','Security desk'].includes(state.actor))return newPass();return;
+  case 'passstep':return handlePass(p);
+  case 'revoke':
+   if(!p||state.actor!=='Security desk'||p.stage>=2)return;
+   p.stage=4;record(p,'Access revoked before check-in');save();return say(p.id+' revoked.');
+  case 'checkpoint':
+   if(!p||state.actor!=='Security desk'||p.stage!==2)return;
+   return openModal('Record a zone access event','zoneForm',hidden('passID',p.id)+`<div class="fields">${select('Zone','checkpointZone',zones,zones[0])}${select('Movement','checkpointMovement',['Entry','Exit'],'Entry')}</div><p class="mini">Records the authorization decision for the observed checkpoint event. It does not operate any gate or door.</p>`,'Record zone event');
+  case 'newsecurity':
+   if(state.actor!=='Security desk')return;
+   return openModal('Log a security incident','securityForm',`<div class="fields">${select('Event type','secType',securityTypes,securityTypes[0])}${select('Source device or patrol','secDevice',[...devices.map(x=>[x[0],x[0]+' · '+x[1]]),['Patrol','Patrol / manual']],'RAD-02')}${select('Event zone','secZone',zones,'North fence')}${select('Priority','secSeverity',['Low','Medium','High'],'Medium')}${field('Summary','secTitle','','required maxlength="120"')}</div>`,'Log incident');
+  case 'secstep':
+   if(!s||state.actor!=='Security desk'||s.stage>=3)return;
+   return openModal(['Triage incident','Record response','Close incident'][s.stage],'secStepForm',
+    hidden('securityID',s.id)+area('Verification or response note','response','','required maxlength="900"')+
+    (s.stage===2&&s.type==='Camera health'?'<label class="check"><input type="checkbox" id="verifiedDevice">Camera status verified online.</label>':''),'Save incident update');
+  case 'seclink':{
+   if(!s||state.actor!=='Security desk'||s.stage<=0||s.stage>=3||s.linked||!asset(s.device)||!['Camera health','Access control'].includes(s.type))return;
+   const linked=newAlarm({asset:s.device,title:s.title,priority:s.sev==='High'?priorities[0]:priorities[1],source:'Security incident '+s.id,outage:null,impact:0,note:'Technical follow-up from security desk. Review the original incident with authorized staff.'});
+   s.linked=linked.id;record(s,'Technical alarm '+linked.id+' created for Helpdesk');save();return say(linked.id+' sent to the local Helpdesk queue.');
+  }
+ }
+});
+const forms=['alarmForm','dispatchForm','costForm','restoreForm','verifyForm','passForm','zoneForm','securityForm','secStepForm'];
+function submit(e){
+ const id=e.target.id;
+ if(!forms.includes(id))return;
+ e.preventDefault();
+ if(!e.target.reportValidity())return;
+ const t=stamp();
+ const a=get(db.alarms,$('#alarmID')?.value);
+ let message='';
+ const fail=text=>{const panel=$('#modal form');let el=panel.querySelector('[role="alert"]');if(!el){el=document.createElement('p');el.setAttribute('role','alert');el.className='note warn';panel.prepend(el);}el.textContent=text;};
+ switch(id){
+  case 'alarmForm':{
+   const dev=asset(val('alarmAsset')),impact=Number(val('alarmImpact')),outage=$('#hasOutage').checked;
+   if(state.actor!=='Helpdesk'||!dev||!validText('alarmTitle')||!Number.isFinite(impact)||impact<0||impact>dev.limit||(!outage&&impact>0))return fail('Check the title and affected power. Power loss requires an outage and must stay within the asset’s demo capacity.');
+   const x=newAlarm({asset:dev.id,title:val('alarmTitle'),priority:val('alarmPriority'),source:val('alarmSource'),outage:outage?t:null,impact},t);
+   state.alarmId=x.id;message=x.id+' logged.';break;
+  }
+  case 'dispatchForm':
+   if(!a||a.stage!==1||!canAlarm(a)||!crews.includes(val('assignCrew'))||!validText('assignee','dispatchNote'))return fail('Confirm crew, assignee and dispatch scope.');
+   a.crew=val('assignCrew');a.assignee=val('assignee');a.note=val('dispatchNote');a.work='WO-'+a.id.split('-')[1];a.stage++;
+   record(a,'Dispatched '+a.work+' to '+a.assignee+' ('+a.crew+')',t);message=a.work+' dispatched.';break;
+  case 'costForm':{
+   if(!a?.work||a.stage===5||!['Helpdesk','Site operator',a.crew].includes(state.actor))return fail('This order is closed or unavailable for this role.');
+   const before=cost(a);
+   const amounts=['labor','rate','parts','travel'].map(k=>Number(val(k)));
+   if(amounts.some(x=>!Number.isFinite(x)||x<0))return fail('Enter valid non-negative amounts.');
+   [a.labor,a.rate,a.parts,a.travel]=amounts;
+   record(a,'Cumulative cost updated from '+amt.format(before)+' to '+amt.format(cost(a)),t);message='Work cost updated.';break;
+  }
+  case 'restoreForm':
+   if(!a||a.stage!==3||!canAlarm(a)||!validText('restoreNote'))return fail('Restoration requires the assigned crew and an evidence note.');
+   a.restored=t;a.stage++;a.note=val('restoreNote');record(a,'Restoration recorded. '+a.note,t);message='Asset restored. Downtime clock stopped.';break;
+  case 'verifyForm':
+   if(!a||a.stage!==4||!canAlarm(a)||!validText('verifyNote'))return fail('A site operator must provide the verification note.');
+   a.stage++;a.verified=t;a.note=val('verifyNote');record(a,'Verified closed. '+a.note,t);message='Restoration verified and work order closed.';break;
+  case 'passForm':{
+   const start=parseUTC('accessStart'),end=parseUTC('accessEnd');
+   const allowed=Array.from(e.target.querySelectorAll('input[name="zone"]:checked')).map(x=>x.value).filter(x=>zones.includes(x));
+   if(!['Helpdesk','Site operator','Security desk'].includes(state.actor)||!validText('holder','sponsor','visit')||!allowed.includes('Main gate')||!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end<=t)return fail('Enter a holder, sponsor, reference, valid future expiry and main gate authorization.');
+   const p={id:counter('AC-',db.passes),holder:val('holder'),kind:val('holderType'),sponsor:val('sponsor'),ref:val('visit'),zones:allowed,start,end,stage:0,history:[]};
+   record(p,'Access requested',t);db.passes.unshift(p);state.passId=p.id;state.view='security';message=p.id+' awaiting Security desk approval.';break;
+  }
+  case 'zoneForm':{
+   const p=get(db.passes,val('passID'));
+   if(!p||state.actor!=='Security desk'||p.stage!==2)return fail('Zone access logging is available for checked-in holders.');
+   const zone=val('checkpointZone'),movement=val('checkpointMovement');
+   const allowed=zones.includes(zone)&&p.zones.includes(zone)&&(movement==='Exit'||(t>=p.start&&t<p.end));
+   record(p,zone+' · '+movement+' · '+(allowed?'Authorized':'Denied'),t);
+   if(!allowed){
+    const sec={id:counter('SE-',db.security),device:'Gate desk',zone,title:'Zone access denied',type:'Access control',sev:'Medium',stage:0,opened:t,response:'Access record '+p.id,linked:'',history:[]};
+    record(sec,'Access authorization check failed',t);db.security.unshift(sec);state.securityId=sec.id;
+   }
+   message=allowed?'Authorized zone event recorded.':'Denied zone event recorded and queued for security review.';break;
+  }
+  case 'securityForm':{
+   if(state.actor!=='Security desk'||!validText('secTitle'))return fail('A security incident needs a summary.');
+   const device=val('secDevice'),zone=devices.find(x=>x[0]===device)?.[2]??val('secZone');
+   const x={id:counter('SE-',db.security),device,zone,title:val('secTitle'),type:val('secType'),sev:val('secSeverity'),stage:0,opened:t,response:'',linked:'',history:[]};
+   record(x,'Security event logged',t);db.security.unshift(x);state.securityId=x.id;message=x.id+' logged.';break;
+  }
+  case 'secStepForm':{
+   const s=get(db.security,val('securityID'));
+   if(!s||s.stage>=3||state.actor!=='Security desk'||!validText('response'))return fail('A response or verification note is required.');
+   s.stage++;s.response=val('response');if(s.stage===3&&s.type==='Camera health')s.technicalRestored=$('#verifiedDevice').checked;
+   record(s,securitySteps[s.stage]+'. '+s.response,t);message=s.id+' · '+securitySteps[s.stage];break;
+  }
+ }
+ $('#modal').close();save();say(message);
+}
+document.addEventListener('submit',submit);
+render();
+</script>
+</body>
+</html>

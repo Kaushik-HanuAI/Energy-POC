@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Rebuilt from documents/ on start
+backend/data/
+backend/models/
+
+# Website build
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+frontend/public/snapshot/
+
+.env*
+.DS_Store

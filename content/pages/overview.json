@@ -1,0 +1,37 @@
+{
+  "id": "overview", "title": "Overview", "tone": "brand",
+  "lead": "One place to understand the solar and hydrogen documents, see the proposed plant solution, and find any passage by asking a question.",
+  "sections": [
+    {"id": "system", "title": "The whole energy system on one page", "intro": "Select a step to see what it does and what happens when it goes wrong.", "blocks": [
+      {"type": "flow", "kind": "fact", "src": ["VG | Energy Balance & Electrolyser Scenarios (H2-DEMO-01)", "EG | 5. The 8 Plant Subsystems Inside \"Process & controls\"", "CP | 1.2 How a Solar Power Plant Generates Electricity", "DR | Core BoP Subsystems"],
+        "nodes": [
+          {"id": "sun", "col": 0, "row": 0, "label": "Solar field", "sub": "Panels in strings", "icon": "sun", "how": "Panels turn sunlight into direct current (DC). Panels are wired in series to form strings at 600–1,500 V DC.", "effect": "One dirty, shaded or unplugged panel pulls down its whole string."},
+          {"id": "inv", "col": 1, "row": 0, "label": "Inverters", "sub": "DC to AC", "icon": "cpu", "how": "Inverters change DC to grid-ready AC. Their MPPT inputs keep each string group at its best working point.", "effect": "A hot or faulty inverter can keep running at reduced power, so the loss is easy to miss."},
+          {"id": "grid", "col": 2, "row": 0, "label": "Transformer and grid", "sub": "PCC and revenue meter", "icon": "plug", "how": "Transformers raise the voltage. The revenue meter at the grid connection point counts every kilowatt-hour sold.", "effect": "Voltage or power factor outside the utility limits can lead to penalties or a disconnection."},
+          {"id": "bess", "col": 2, "row": 1, "label": "Battery storage", "sub": "BESS", "icon": "battery", "how": "The battery stores midday energy and releases it when it is worth more.", "effect": "Weak or hot cells reduce the usable capacity and create a safety risk."},
+          {"id": "rect", "col": 3, "row": 1, "label": "Rectifier and water", "sub": "1,000 kW AC → 850 kW DC", "icon": "droplet", "how": "The electrolyser needs steady DC and ultra-pure water. In the demo train, 1,000 kW AC becomes 850 kW DC.", "effect": "Dirty water damages the stack cells fast."},
+          {"id": "stack", "col": 4, "row": 1, "label": "Electrolyser stack", "sub": "18.5 kg/h H₂", "icon": "atom", "how": "Electricity splits water into hydrogen and oxygen.", "effect": "As the stack drifts it uses more electricity to make less hydrogen."},
+          {"id": "gas", "col": 5, "row": 1, "label": "Separation and purification", "sub": "99.998% H₂", "icon": "filter", "how": "Water droplets, oxygen and moisture are removed until the gas meets the product quality.", "effect": "A failing dryer or purifier can push the gas out of specification."},
+          {"id": "store", "col": 6, "row": 1, "label": "Compression and storage", "sub": "144.2 bar(g), 232 kg", "icon": "cylinder", "how": "Hydrogen is compressed, stored and delivered to users.", "effect": "Pressure and valve feedback must agree, or the stored amount cannot be trusted."},
+          {"id": "platform", "col": 3, "row": 2, "label": "Monitoring platform", "sub": "Read-only data", "icon": "monitor", "how": "A read-only gateway collects measurements from the plant. Dashboards, maintenance and AI work on the validated data.", "effect": "Without it, small faults can stay hidden until the monthly bill."}
+        ],
+        "edges": [["sun", "inv"], ["inv", "grid"], ["inv", "bess"], ["grid", "rect"], ["bess", "rect"], ["rect", "stack"], ["stack", "gas"], ["gas", "store"], ["inv", "platform", "data"], ["bess", "platform", "data"], ["stack", "platform", "data"]]}
+    ]},
+    {"id": "sample", "title": "The sample plants used in the documents", "intro": "The prototypes use three solar sites and one hydrogen demo train. The figures are synthetic sample data, not measurements from a real plant.", "blocks": [
+      {"type": "stats", "kind": "sample", "src": ["SD | Screen content: projects", "PG | Point A: Asset Intelligence & Operations Dashboard", "EG | 6. How Efficiency & Fault Scenarios Work (5 Built-In Scenarios)"], "items": [
+        {"label": "Solar capacity", "value": "74", "unit": "MWp", "note": "Three sites"},
+        {"label": "Monthly solar energy", "value": "9,760", "unit": "MWh", "note": "4,380 + 3,590 + 1,790 MWh"},
+        {"label": "Hydrogen output", "value": "18.0", "unit": "kg/h", "note": "From 1,000 kW AC"},
+        {"label": "Electricity per kg H₂", "value": "55.56", "unit": "kWh/kg", "note": "Baseline, whole plant"}]},
+      {"type": "bars", "title": "Actual and forecast energy, one month", "unit": "MWh", "kind": "sample", "src": ["SD | Screen content: projects", "PG | Point A: Asset Intelligence & Operations Dashboard"], "labels": ["Serra Azul, Brazil (32 MWp)", "Ridgeview, Kenya (24 MWp)", "Havel, Germany (18 MWp)"], "series": [{"name": "Actual", "data": [4380, 3590, 1790]}, {"name": "Forecast", "data": [4600, 3530, 1860]}], "note": "Serra Azul is 4.8% below forecast, Ridgeview is 1.7% above and Havel is 3.8% below."}
+    ]},
+    {"id": "example", "title": "One example, followed through every document", "intro": "The documents share one story: a partial inverter fault at Serra Azul.", "blocks": [
+      {"type": "steps", "kind": "sample", "src": ["PG | 4. Real-Life End-to-End Walkthrough Example", "AI | 2) Peer-Based Fault & String Imbalance Detection (Spotting Half-Broken Units)", "US | Role 3: Helpdesk Staff"], "items": [
+        {"title": "The site falls short", "body": "Serra Azul makes 4,380 MWh instead of 4,600 MWh. Sensor checks show the weather data is sound, so the loss is real."},
+        {"title": "The faulty unit is found", "body": "Inverter INV-07 has an output ratio of 0.722. Its identical neighbour INV-08 has 0.963."},
+        {"title": "The fault is narrowed down", "body": "String STR-A17 carries 10.7 A. Matching strings carry 12.4 A, so it is 13.7% low."},
+        {"title": "The repair is managed", "body": "The alarm is acknowledged within the 15-minute target, a work order is sent, and a crew repairs the inverter."},
+        {"title": "The result is proven", "body": "A site operator compares the inverter with its neighbours and only then closes the alarm."}]}
+    ]}
+  ]
+}

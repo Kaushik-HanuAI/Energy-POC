@@ -1,0 +1,432 @@
+<!doctype html>
+<!-- Standalone developer export. All dashboard data, styles and scripts are inline. Plant, finance and dispatch data are illustrative. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HanuAI Solar Operations | aeconet</title>
+<meta name="description" content="Interactive solar portfolio, equipment, service, finance and battery operations dashboard.">
+<style>
+:root{--ink:#172832;--muted:#4e626c;--nav:#10272d;--nav2:#1d373b;--green:#00694f;--mint:#d9f4e3;--lime:#cafa85;--line:#dce7e4;--bg:#f4f8f6;--white:#fff;--amber:#854414;--red:#a33531;--blue:#466a90}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #347e9f;outline-offset:3px}
+.shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}.side{background:var(--nav);color:#e5efec;padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 26px}.logo{width:37px;height:37px;border-radius:10px;display:grid;place-items:center;background:var(--lime);font-weight:850;font-size:23px;color:var(--nav)}.brand strong{display:block;color:white;font-size:21px;letter-spacing:-.7px}.brand span:last-child{font-size:13px;color:#b1c6c3}.side nav{display:grid;gap:4px}.side button{border:0;background:transparent;color:inherit;text-align:left;width:100%;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}.side button:hover,.side button[aria-current=page]{background:var(--nav2);color:var(--lime)}.icon{width:19px;text-align:center;flex:none}.side-foot{font-size:13px;color:#bad0cb;margin:23px 10px 0;padding-top:16px;border-top:1px solid #335052}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:12px clamp(18px,3vw,42px);background:white;min-height:62px}.top strong{font-size:14px;font-weight:700}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.content{max-width:1450px;margin:auto;padding:26px clamp(18px,3vw,42px) 42px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px}.hero h1{font-size:clamp(29px,3.8vw,42px);line-height:1.13;margin:0 0 7px;letter-spacing:-.044em}.hero p,.desc{margin:0;color:var(--muted)}h2{font-size:19px;line-height:1.3;margin:0 0 5px;letter-spacing:-.021em}h3{font-size:16px;margin:0 0 5px}p{margin:0 0 12px}.small{font-size:13px;color:var(--muted)}.mini{font-size:14px;color:var(--muted)}.pill{font-size:13px;border-radius:100px;padding:4px 9px;background:var(--mint);color:var(--green);font-weight:650;display:inline-block;white-space:nowrap}.pill.warn{background:#ffefd9;color:var(--amber)}.pill.neutral{background:#edf3f3;color:#435b65}.pill.bad{background:#fce7e5;color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}.kpi{padding:14px 16px}.kpi .metric{display:block;font-size:clamp(22px,2.7vw,32px);font-weight:750;line-height:1.22;letter-spacing:-.04em;margin:4px 0}.kpi .caption{display:block;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(290px,1fr);gap:14px;margin:14px 0}.grid.equal{grid-template-columns:repeat(2,minmax(0,1fr))}.stack{display:grid;gap:14px}.card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px}.wide{margin:14px 0}.insight{display:grid;gap:10px;margin-top:12px}.insight article{padding:11px 0 0;border-top:1px solid var(--line)}.insight p{font-size:14px;margin:3px 0 6px}.link{background:none;border:0;color:var(--green);padding:0;text-align:left;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}.button,.controls select,.field input,.field select{background:white;color:var(--ink);border:1px solid #bbccc7;border-radius:8px;padding:7px 10px;font-size:14px}.button:hover{background:#ecf5f0}.button.primary{background:var(--green);color:white;border-color:var(--green);font-weight:700}.button.primary:hover{background:#004e3a}.button.active{background:var(--mint);border-color:#9fcbb5;color:#005741}.control-label{font-size:14px;color:var(--muted)}.controls select,.field select{appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,#41635c 50%),linear-gradient(135deg,#41635c 50%,transparent 50%);background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;background-size:5px 5px;background-repeat:no-repeat}.field{display:grid;gap:4px;font-size:14px;font-weight:640;min-width:0}.field input,.field select{width:100%;min-width:0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:12px 0}.form-note{font-size:14px;color:var(--muted);margin:8px 0 0}.error{color:var(--red)}
+.scroller{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{padding:9px 10px;border-bottom:1px solid #e8efed;vertical-align:middle}th{color:var(--muted);font-size:13px;font-weight:720;white-space:nowrap;background:#f4f8f6}td:first-child,th:first-child{padding-left:8px}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f9fbfa}tr.selected{background:#edf8f1}.num{font-variant-numeric:tabular-nums;white-space:nowrap}.badtext{color:var(--red);font-weight:650}.note{border-left:3px solid #72b99b;background:#eef8f3;padding:10px 12px;border-radius:4px;font-size:14px;margin:10px 0;color:#254942}.note p:last-child{margin:0}
+.chart{width:100%;height:220px;display:block}.chart.tall{height:250px}@media(min-width:1061px){#portfolioPlot{height:332px}}.legend{display:flex;gap:12px;flex-wrap:wrap;margin:2px 0 8px;font-size:13px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:5px}.swatch{width:13px;height:3px;border-radius:2px}.definition{margin:12px 0 0}.definition dt{font-weight:700}.definition dd{margin:0 0 10px;color:var(--muted);font-size:14px}.empty{padding:10px;color:var(--muted)}.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.footer{border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:13px;margin-top:20px}.footer a{color:var(--green)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1060px){.shell{grid-template-columns:182px minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.grid.equal{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}}@media(max-width:730px){.shell{display:block}.side{position:static;height:auto;padding:11px 12px}.brand{padding:0 3px 9px}.side nav{display:flex;overflow:auto;padding-bottom:4px}.side button{width:auto;white-space:nowrap;padding:8px 10px}.side-foot{display:none}.top{align-items:flex-start;flex-direction:column;gap:6px;padding:10px 16px}.content{padding:19px 13px 28px}.hero{align-items:flex-start;flex-direction:column}.grid.equal{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.chart{height:197px}.card-head{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side"><div class="brand"><span class="logo" aria-hidden="true">a</span><div><strong>aeconet</strong><span>HanuAI Solar Operations</span></div></div><nav aria-label="Dashboard sections" id="nav"></nav><div class="side-foot">Solar PV &amp; battery storage<br>Read-only pilot design</div></aside>
+<div>
+<header class="top"><strong id="crumb">Asset Intelligence / Portfolio</strong><div class="controls"><span class="pill neutral">Sample data</span><label class="sr" for="site">Project</label><select id="site"></select><label class="sr" for="period">Period</label><select id="period"><option value="month">Month</option><option value="year">Year</option><option value="life">Lifetime</option></select></div></header>
+<main id="main" class="content" tabindex="-1"></main>
+</div></div>
+<script>
+'use strict';
+const projects=[
+ {id:'p1',name:'Serra Azul Solar',location:'Brazil',mw:32,raw:4380,forecast:4600,poa:171,availability:98.1,age:4,coverage:98.7,battery:12,service:16200,market:63},
+ {id:'p2',name:'Ridgeview Solar',location:'Kenya',mw:24,raw:3590,forecast:3530,poa:186,availability:99.1,age:3,coverage:99.4,battery:8,service:9600,market:71},
+ {id:'p3',name:'Havel Solar',location:'Germany',mw:18,raw:1790,forecast:1860,poa:124,availability:97.8,age:6,coverage:97.2,battery:0,service:12400,market:77}
+];
+const navs=[['portfolio','Portfolio','▦'],['project','Project','◉'],['equipment','Equipment','▤'],['energy','Energy & data','▥'],['service','Service & CMMS','≡'],['battery','Battery dispatch','▰'],['finance','Finance & ERP','€'],['ai','AI Toolbox','✳']];
+const types=['Inverter','Battery rack','PV module','PV string','Battery cell','PV cell','Communications'];
+const statuses=['Open','Acknowledged','In progress','Resolved'];
+const periods={month:'November 2026',year:'December 2025 – November 2026',life:'Operating life through November 2026'};
+const state={view:'portfolio',site:'p1',period:'month',type:'Inverter',equipment:'',scenario:'shift',topic:'data',lens:'output',sfilter:'all'};
+const $=s=>document.querySelector(s);
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(n,d=0)=>Number(n).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+const eur=n=>'€'+nf(n);
+const pr=p=>100*p.raw/(p.mw*p.poa);
+const delta=(a,b)=>100*(a/b-1);
+const signed=(a,d=1)=>(a>0?'+':'')+nf(a,d);
+const mix=p=>state.period==='month'?1:state.period==='year'?12:12*p.age;
+const project=()=>projects.find(p=>p.id===state.site);
+const btn=(label,action,cl='link')=>`<button class="${cl}" data-action="${action}">${label}</button>`;
+const pill=(label,cl='')=>`<span class="pill ${cl}">${label}</span>`;
+const metric=(label,value,detail)=>`<div class="card kpi"><span class="mini">${label}</span><strong class="metric">${value}</strong><span class="caption">${detail}</span></div>`;
+const kpis=(...items)=>`<div class="kpis">${items.map(x=>metric(...x)).join('')}</div>`;
+const card=(title,body,note='')=>`<section class="card"><div class="card-head"><div><h2>${title}</h2>${note?`<div class="small">${note}</div>`:''}</div></div>${body}</section>`;
+function table(headers, rows, label){
+ return `<div class="scroller"><table aria-label="${label}"><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td class="empty" colspan="${headers.length}">No records match this selection.</td></tr>`}</tbody></table></div>`;
+}
+const field=(label,id,val,attrs='')=>`<label class="field">${label}<input id="${id}" type="number" step="any" value="${val}" required ${attrs}></label>`;
+const select=(label,id,options,val)=>`<label class="field">${label}<select id="${id}">${options.map(([k,t])=>`<option value="${safe(k)}" ${val===k?'selected':''}>${safe(t)}</option>`).join('')}</select></label>`;
+const title=(name,sub,extra='')=>`<div class="hero"><div><h1>${name}</h1><p>${sub}</p></div>${extra}</div>`;
+const chartJobs=[];
+function plot(id,series,labels,unit){
+ chartJobs.push({id,series,labels,unit});
+ return `<div class="legend">${series.map(s=>`<span><i class="swatch" style="background:${s.color}"></i>${s.name}</span>`).join('')}</div><canvas id="${id}" class="chart" role="img" aria-label="${series.map(s=>s.name).join(' versus ')} in ${unit}"></canvas>`;
+}
+function draw({id,series,labels,unit}){
+ const el=document.getElementById(id);
+ if(!el)return;
+ const box=el.getBoundingClientRect(), scale=window.devicePixelRatio||1;
+ if(box.width<10)return;
+ el.width=Math.round(box.width*scale);el.height=Math.round(box.height*scale);
+ const ctx=el.getContext('2d');ctx.scale(scale,scale);
+ const width=box.width,height=box.height,pad={l:51,r:12,t:24,b:30};
+ const hi=Math.max(1,...series.flatMap(s=>s.v)),lo=Math.min(0,...series.flatMap(s=>s.v));
+ const x=i=>pad.l+i*(width-pad.l-pad.r)/Math.max(1,labels.length-1);
+ const y=v=>pad.t+(hi-v)*(height-pad.t-pad.b)/(hi-lo);
+ ctx.font='12px system-ui';ctx.fillStyle='#4e626c';
+ ctx.fillText(unit,4,13);
+ for(let i=0;i<5;i++){
+  const n=lo+(hi-lo)*i/4,pos=y(n);
+  ctx.strokeStyle='#dce7e4';ctx.beginPath();ctx.moveTo(pad.l,pos);ctx.lineTo(width-pad.r,pos);ctx.stroke();
+  ctx.fillText(nf(n,hi<=2?1:0),4,pos+4);
+ }
+ ctx.textAlign='center';
+ labels.forEach((v,i)=>{const interval=Math.ceil(labels.length/(width<450?4:6));if(i%interval===0||i===labels.length-1)ctx.fillText(v,Math.min(width-19,x(i)),height-7);});
+ series.forEach(s=>{
+  ctx.strokeStyle=s.color;ctx.lineWidth=2.5;ctx.beginPath();
+  s.v.forEach((v,i)=>i===0?ctx.moveTo(x(i),y(v)):ctx.lineTo(x(i),y(v)));ctx.stroke();
+ });
+}
+function timeline(){
+ if(state.period==='month')return ['01–05','06–10','11–15','16–20','21–25','26–30'];
+ if(state.period==='year')return ['Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+ const max=state.view==='portfolio'?Math.max(...projects.map(p=>p.age)):project().age;
+ return Array.from({length:max},(_,i)=>String(2027-max+i));
+}
+function distribute(total,p,kind){
+ const size=timeline().length;
+ const weights=Array.from({length:size},(_,i)=>{
+  if(state.period==='life' && i<size-p.age)return 0;
+  if(state.period==='month')return (kind==='actual'?[.85,1.05,.78,1.07,1.17,1.08]:[.89,.96,.98,1.06,1.08,1.03])[i];
+  return 1+.17*Math.sin(i*.65+(p.id==='p1'?1:2))+(kind==='actual'?.06*Math.cos(i*1.6):0);
+ });
+ const sum=weights.reduce((a,b)=>a+b,0);
+ return weights.map(w=>total*w/sum);
+}
+function seriesFor(list,kind){
+ return list.reduce((combined,p)=>distribute(p[kind==='actual'?'raw':'forecast']*mix(p),p,kind).map((v,i)=>v+(combined[i]||0)),[]);
+}
+const colors={green:'#007b62',blue:'#476f9d',orange:'#b2652c',purple:'#7857a1'};
+const energyPlot=(id,list)=>plot(id,[{name:'Metered sample',color:colors.green,v:seriesFor(list,'actual')},{name:'Forecast sample',color:colors.blue,v:seriesFor(list,'forecast')}],timeline(),'MWh');
+const forecastGap=p=>signed(delta(p.raw,p.forecast))+'%';
+const projectTable=()=>table(['Project','DC capacity','Energy','vs forecast','PR','Availability'],projects.map(p=>[btn(p.name,'site:'+p.id)+'<br><span class="small">'+p.location+'</span>',nf(p.mw)+' MWp',nf(p.raw*mix(p))+' MWh',`<span class="${p.raw<p.forecast?'badtext':''}">${forecastGap(p)}</span>`,nf(pr(p),1)+'%',nf(p.availability,1)+'%']),'Project performance');
+const blueprint=[
+ ['Inverter','INV-07','PV block A','340 kW AC','AC telemetry',.722,2,335,-1.12,'MPPT 2 current imbalance'],
+ ['Inverter','INV-08','PV block A','340 kW AC','AC telemetry',.963,0,338,-.42,'No confirmed exception'],
+ ['Inverter','INV-12','PV block B','340 kW AC','AC telemetry',.924,1,337,-.61,'Prior fan alarm'],
+ ['Battery rack','RACK-03','Battery container A','750 kWh','BMS aggregates',null,1,null,null,'Rack voltage spread'],
+ ['PV module','MOD-A17','PV string STR-A17','550 Wp','Thermal inspection',null,null,null,null,'Module power estimated from string only'],
+ ['PV string','STR-A17','INV-07 · MPPT 2','14.3 kWp','String current sensor',null,1,null,null,'Current 14% below matched MPPT'],
+ ['Battery cell','CELL-128','RACK-03 · Module 6','280 Ah','BMS cell telemetry',null,null,null,null,'Voltage spread under charge'],
+ ['PV cell','PV-C12','Module MOD-A17','Integrated cell','Inspection only',null,null,null,null,'Cell-level energy channel unavailable'],
+ ['Communications','LOG-01','SCADA network','5 min cadence','Gateway heartbeat',null,2,null,null,'Duplicate logger timestamps']
+];
+function equipment(p){
+ return blueprint.filter(r=>p.battery||!r[0].startsWith('Battery')).map(r=>({
+  type:r[0],id:r[1],parent:r[2],rating:r[3],source:r[4],ratio:r[5]===null?null:Math.min(.99,r[5]+(p.id==='p2'?.06:p.id==='p3'?-.028:0)),
+  failures:r[6],peak:r[7],deg:r[8],note:r[9],
+  availability:r[0]==='Inverter'?100-(r[6]*.7+(p.id==='p3'?.6:.15)):r[0]==='Communications'?p.coverage-.4:null,
+  serial:p.id.toUpperCase()+'-'+r[1]+'-26',installed:String(2026-p.age)+'-12-01'
+ }));
+}
+const readingInfo={
+ 'Battery rack':[['State of charge',52,'%'],['State of health',95,'%'],['Max temperature',31,'°C'],['Voltage spread',19,'mV']],
+ 'PV module':[['Last inspection temperature',46,'°C'],['Matched reference module',42,'°C'],['Inspection timestamp','2026-11-18','local date']],
+ 'PV string':[['DC current',10.7,'A'],['Matched-peer current',12.4,'A'],['DC voltage',749,'V'],['Sampling interval',5,'min']],
+ 'Battery cell':[['Cell voltage',3.31,'V'],['Rack median voltage',3.29,'V'],['Temperature',29,'°C']],
+ 'PV cell':[['Cell 12 visual record','Available','inspection label'],['Dedicated energy meter','Unavailable','measurement channel']],
+ 'Communications':[['Median delivery latency',11,'s'],['Completeness',98.7,'%'],['Duplicate timestamps',12,'count']]
+};
+const channels=[
+ ['Revenue meter','AC energy / import / export','15 min','IEC / API','Reconcile totals, resets and settlement intervals'],
+ ['Inverters','AC kW/kWh, DC volts/amps, alarms','5 min','Native register / API','Validate units, counter rollover, clipping and operating state'],
+ ['Strings','DC current, DC voltage if available','5 min','String monitor / inverter','Match MPPT and irradiance, suppress night-time imbalance tests'],
+ ['Weather','POA irradiance, module temperature, ambient, wind','5 min','Weather logger','Flatline, daylight plausibility, sensor bias and time skew'],
+ ['Battery BMS / PCS','SoC, rack & cell voltage/temperature, charge/discharge','1 min','OEM interface','Import/export signs, SoC bounds, stale telemetry and protection flags'],
+ ['CMMS & ERP','Failures, work orders, parts, actual costs and revenue','Event / settlement','API / export','Shared IDs, duplicate posting and reconciliation']
+];
+function quality(p){
+ return [['POA-01','Irradiance',p.coverage,'Flatline / time skew','Compare POA sensor with secondary source and mark suspect intervals'],
+ ['LOG-01','Gateway timestamps',p.coverage-.4,'Duplicate / gap','Deduplicate on source and timestamp. Backfill original samples.'],
+ ['MTR-01','AC energy',99.8,'Counter and meter balance','Reconcile raw versus normalized meter totals'],
+ ['INV-07','DC and AC stream',p.coverage-.8,'Inverter or channel drop','Check device state against synchronized logger heartbeat'],
+ ...(p.battery?[['BMS-01','SoC and PCS power',99.2,'Stale values / sign','Hold advisory when required inputs are stale']]:[])];
+}
+function qualityTable(p){
+ return table(['Source','Signal','Completeness','Check','Treatment'],quality(p).map(([id,name,c,test,fix])=>[id,name,nf(c,1)+'%',test,fix]),'Channel quality');
+}
+function portfolio(){
+ const total=projects.reduce((a,p)=>a+p.raw*mix(p),0), f=projects.reduce((a,p)=>a+p.forecast*mix(p),0);
+ const scope=projects.reduce((a,p)=>a+p.mw*mix(p),0);
+ const avail=projects.reduce((a,p)=>a+p.mw*mix(p)*p.availability,0)/scope;
+ return title('Solar portfolio','Project performance, energy and operating priorities',btn('Open selected project','nav:project','button primary'))+
+ kpis(['DC capacity','74 MWp','3 solar projects'],['Metered energy',nf(total)+' MWh',periods[state.period]],['Against forecast',signed(delta(total,f))+'%',nf(f)+' MWh forecast'],['Availability',nf(avail,1)+'%','Capacity and period weighted'])+
+ `<div class="grid">${card('Energy performance',energyPlot('portfolioPlot',projects),periods[state.period])}
+ ${card('AI Toolbox priorities',`<div class="insight"><article><h3>Investigate inverter mismatch</h3><p>Serra Azul is 4.8% below forecast. Check irradiance, curtailed periods and matched inverters before assigning the loss.</p>${btn('Open diagnosis','ai:asset')}</article><article><h3>Prioritize service by recoverable value</h3><p>Rank faults by probability, recoverable energy value and time to repair.</p>${btn('View triage','ai:service')}</article><article><h3>Test storage value at Havel Solar</h3><p>Compare a proposed 4 MW / 12 MWh battery before committing capital.</p>${btn('Model battery operation','battery:p3')}</article></div>`,'Reviewable recommendations from sample rules')}</div>
+ <div class="wide">${card('Project comparison',projectTable(),'Select a project to inspect production and installed equipment.')}</div>`;
+}
+function projectView(p){
+ const yieldKwhPerKwp=p.raw*mix(p)/p.mw;
+ return title(p.name,p.location+' · '+periods[state.period],btn('Browse equipment','nav:equipment','button primary'))+
+ kpis(['Energy',nf(p.raw*mix(p))+' MWh','Site meter · '+forecastGap(p)+' against forecast'],['Specific yield',nf(yieldKwhPerKwp,1)+' kWh/kWp','AC energy divided by DC nameplate'],['Performance ratio',nf(pr(p),1)+'%','AC energy and plane-of-array irradiation'],['Availability',nf(p.availability,1)+'%','Daylight operating availability sample'])+
+ `<div class="grid">${card('Actual and forecast energy',energyPlot('sitePlot',[p]),periods[state.period])}
+ ${card('Project checks',`<dl class="definition"><dt>Weather and PR</dt><dd>${nf(p.poa*mix(p))} kWh/m² POA in selected period. Verify sensor health and evaluate temperature separately.</dd><dt>Inverter and string checks</dt><dd>Compare normalized AC yield and matched string current under the same weather and operating conditions.</dd><dt>Battery and grid</dt><dd>${p.battery?nf(p.battery)+' MWh installed BESS sample.':'No installed battery on this sample site.'} Review peak, shifting and trading scenarios before any operating decision.</dd></dl><div class="toolbar">${btn('Energy readings','nav:energy','button')}${btn('View dispatch','nav:battery','button')}</div>`)}</div>
+ <div class="wide">${card('Equipment hierarchy',table(['Level','View','Examples'],[['Site','AC revenue meter','PV blocks, AC collection and grid connection'],['PV block','Inverter, MPPT and string','INV-07, MPPT 2, STR-A17'],['PV component','Module and cell records','MOD-A17, PV-C12 · inspections unless instrumented'],['BESS','Container, rack and cell',p.battery?'RACK-03, CELL-128 · BMS':'No BESS installed'],['Network','Communications and point history','Gateway and weather logger']],'Equipment hierarchy'))}</div>`;
+}
+function equipmentView(p){
+ const rows=equipment(p).filter(e=>e.type===state.type);
+ const e=rows.find(e=>e.id===state.equipment)??rows[0];
+ state.equipment=e?.id??'';
+ const inv=e?.type==='Inverter';
+ const forecast=48*(p.mw/32);
+ const values=e?readingInfo[e.type]:null;
+ let details='';
+ if(inv){
+  const reported=forecast*e.ratio;
+  const before=6.5+e.failures*2;
+  const ac=[0,24,122,238,e.peak,274,151,35,0];
+  const peer=[0,31,143,259,336,295,181,41,0];
+  const adjusted=e.id==='INV-07'?ac.map((v,i)=>i===4?e.peak:v*.85):ac;
+  const ts=['06:00','07:30','09:00','10:30','12:00','13:30','15:00','16:30','18:00'];
+  details=kpis(['AC energy',nf(reported*mix(p),1)+' MWh','Forecast '+nf(forecast*mix(p),1)+' MWh'],['Forecast deviation',signed(delta(reported,forecast))+'%','Installed unit sample'],['Failures / 1,000 h',nf(e.failures/3.2,2),'Rolling 12 months · 3,200 operating hours'],['Weather-adjusted trend',signed(e.deg,2)+'%/yr','Illustrative 24-month degradation proxy'])+
+  `<div class="grid">${card('Inverter AC power',plot('invplot',[{name:'Unit sample',color:colors.green,v:adjusted},{name:'Matched peer',color:colors.blue,v:peer}],ts,'kW'),'Sample day · 18 November 2026')}
+  ${card('Inverter diagnostics',`<dl class="definition"><dt>Observed peak</dt><dd>${e.peak} kW AC at 12:00. Screen for clipping against 340 kW rating.</dd><dt>Technical availability</dt><dd>${nf(e.availability,1)}% of sampled daylight operating time.</dd><dt>Confirmed failures</dt><dd>${e.failures} in 3,200 operating hours. ${e.failures?'Active mean repair time '+nf(before/e.failures,1)+' h in the sample.':'Mean repair time requires a confirmed repair.'}</dd><dt>Signal to check</dt><dd>${e.note}. Correlate with DC current, temperature, alarms and logger quality.</dd></dl>${btn('Review AI diagnosis','ai:asset','button')}`)}
+  </div>
+  ${card('Individual AC readings',table(['Local time','AC power','DC voltage','DC current','Peer AC','Variance','Review'],ts.map((t,i)=>[t,nf(adjusted[i],1)+' kW',adjusted[i]?'749 V':'—',adjusted[i]?nf(adjusted[i]*1000/(749*.977),1)+' A':'—',nf(peer[i],1)+' kW',peer[i]?signed(delta(adjusted[i],peer[i]))+'%':'No comparison',peer[i]&&delta(adjusted[i],peer[i])<-15?pill('Below peer','warn'):pill('Sample','neutral')]),'Inverter AC reading details'))}`;
+ }else if(values){
+  details=`<div class="grid equal">${card('Equipment readings',table(['Signal','Value','Unit or record type'],values,'Equipment readings'))}
+  ${card('Inspection and evidence',`<p>${e.note}.</p><p class="mini">Source · ${e.source}</p><p class="mini">Associate alarms, service reports and warranty records with ${e.id}.</p>${btn('Open service records','nav:service','button')}`)}</div>`;
+ }
+ return title('Installed equipment',p.name+' · Trace output, signal quality and service history by unit')+
+ `<div class="toolbar" aria-label="Equipment categories">${types.map(t=>btn(t,'type:'+t,'button'+(state.type===t?' active':''))).join('')}</div>
+ ${card('Equipment register',table(['Unit','Parent asset','Rating','Data source','Availability','Observation'],rows.map(r=>[btn(r.id,'eq:'+r.id),r.parent,r.rating,r.source,r.availability===null?'—':nf(r.availability,1)+'%',r.note]),'Installed equipment'))}
+ ${e?`<div class="wide">${card(e.id+' · '+e.type,`<div class="mini">Serial ${e.serial} · Commissioned ${e.installed} · ${e.parent}</div>`)}</div>${details}`:''}`;
+}
+function energyView(p){
+ const focus=state.lens;
+ let body='';
+ if(focus==='output'){
+  const actual=seriesFor([p],'actual'), expected=seriesFor([p],'forecast');
+  body=`<div class="grid equal">${card('Metered and expected output',energyPlot('energyPlot',[p]),periods[state.period])}
+  ${card('Period readings',table(['Interval','Actual MWh','Forecast MWh','Variance'],timeline().map((t,i)=>[t,nf(actual[i],1),nf(expected[i],1),signed(delta(actual[i],expected[i]))+'%']),'Energy readings'))}</div>
+  ${card('Matched and portfolio comparisons',table(['Project','Specific yield','PR','vs forecast'],projects.map(q=>[btn(q.name,'site:'+q.id),nf(q.raw*mix(q)/q.mw,1)+' kWh/kWp',nf(pr(q),1)+'%',forecastGap(q)]),'Normalized project comparisons'),'Compare similar equipment, irradiance, operating periods and curtailment before interpreting a ranking.')}`;
+ }else if(focus==='weather'){
+  const poa=[0,235,524,765,921,783,454,100,0].map(v=>Math.round(v*Math.min(1.13,p.poa/171)));
+  const temp=[21,23,30,39,47,45,37,29,25];
+  const t=['06:00','07:30','09:00','10:30','12:00','13:30','15:00','16:30','18:00'];
+  body=`<div class="grid equal">${card('Plane-of-array irradiance',plot('poa',[{name:'POA sample',color:colors.orange,v:poa}],t,'W/m²'))}
+  ${card('Weather logger readings',table(['Local time','POA W/m²','Module °C','Ambient °C','Wind m/s'],t.map((v,i)=>[v,poa[i],temp[i],21+Math.floor(i/2),nf(1.4+(i%4)*.5,1)]),'Weather readings'))}</div>`;
+ }else if(focus==='strings'){
+  body=card('Matched string comparison',table(['String / MPPT','Current A','Matched peer A','Delta','Treatment'],[
+   [btn('STR-A17 / MPPT 2','string'),10.7,12.4,'−13.7%',pill('Review','warn')],
+   ['STR-A18 / MPPT 2',12.3,12.4,'−0.8%',pill('Within sample range')],
+   ['STR-A19 / MPPT 3',12.8,12.6,'+1.6%',pill('Within sample range')]
+  ],'String comparisons'),'Illustrative daylight reading · Use consistent irradiance, orientation and exclusion rules.'); 
+ }else{
+  body=`<div class="wide">${card('Quality checks and treatments',qualityTable(p),'Validate the original source before imputing, excluding or scoring data.')}</div>
+  ${card('Pilot data contract',table(['Input','Signals','Cadence','Interface example','Validation'],channels.map(r=>r),'Data acquisition contract'),'Confirm actual point availability, aggregation, protocol and timing with the plant or data provider.')}`;
+ }
+ return title('Energy readings and data quality',p.name+' · '+periods[state.period])+
+ `<div class="toolbar" aria-label="Reading views">${[['output','Energy & forecast'],['weather','Weather'],['strings','String current'],['quality','Data quality']].map(([k,t])=>btn(t,'lens:'+k,'button'+(focus===k?' active':''))).join('')}</div>${body}`;
+}
+const defaultTickets=[
+ {id:'WO-1001',site:'p1',unit:'INV-07',kind:'Alarm',title:'MPPT 2 underperformance',status:'Open',priority:'High',cost:0,due:'2026-12-03',alarm:'ALM-207'},
+ {id:'WO-1002',site:'p1',unit:'STR-A17',kind:'Cleaning',title:'Inspect and verify soiling sample',status:'In progress',priority:'Medium',cost:1800,due:'2026-12-09',alarm:'INS-017'},
+ {id:'WO-1003',site:'p2',unit:'INV-12',kind:'Upgrade',title:'Review approved inverter firmware',status:'Acknowledged',priority:'Medium',cost:600,due:'2026-12-12',alarm:'PLAN-012'},
+ {id:'WO-1004',site:'p3',unit:'LOG-01',kind:'Alarm',title:'Investigate repeated logger timestamps',status:'Open',priority:'High',cost:0,due:'2026-12-04',alarm:'ALM-551'},
+ {id:'WO-1005',site:'p2',unit:'INV-08',kind:'Corrective',title:'Verify fan replacement',status:'Resolved',priority:'Low',cost:410,due:'2026-11-18',alarm:'ALM-132'}
+];
+const ticketKey='hanuai-solar-ops-tickets-v1';
+function loadTickets(){
+ try {const saved=localStorage.getItem(ticketKey);return saved?JSON.parse(saved):defaultTickets.map(t=>({...t}));}
+ catch {return defaultTickets.map(t=>({...t}));}
+}
+let tickets=loadTickets(), persistence=true;
+function saveTickets(){try{localStorage.setItem(ticketKey,JSON.stringify(tickets));}catch{persistence=false;}}
+const spareItems=[['Inverter fan kit','INV-07 / INV-08',3,2,'10 days'],['DC connector set','PV strings',15,10,'5 days'],['Gateway logger','LOG-01',1,2,'20 days'],['BMS interface board','RACK-03',2,1,'18 days']];
+function serviceView(p){
+ const local=tickets.filter(t=>t.site===p.id);
+ const visible=local.filter(t=>state.sfilter==='all'||t.status===state.sfilter);
+ const costs=local.reduce((s,t)=>s+t.cost,0);
+ return title('Service and CMMS',p.name+' · Alarms, work orders, maintenance plans and stock',btn('Triage with AI','ai:service','button'))+
+ kpis(['Open work orders',local.filter(t=>t.status!=='Resolved').length,'All non-resolved statuses'],['Unacknowledged alarms',local.filter(t=>t.kind==='Alarm'&&t.status==='Open').length,'Linked to a work order'],['Ticket costs entered',eur(costs),'Sample ticket ledger · all dates'],['Plant availability',nf(p.availability,1)+'%','Separate from data completeness'])+
+ `<div class="wide">${card('Alarm and ticket queue',`<div class="toolbar">${select('Ticket status','statusFilter',[['all','All statuses'],...statuses.map(s=>[s,s])],state.sfilter)}</div>`+table(['Ticket / source','Asset','Work','Due','Recorded cost','Status'],visible.map(t=>[`<strong>${safe(t.id)}</strong><br><span class="small">${safe(t.alarm)}</span>`,safe(t.unit),`${safe(t.title)}<br><span class="small">${safe(t.kind)} · ${safe(t.priority)}</span>`,safe(t.due),eur(t.cost),`<label class="sr" for="status-${safe(t.id)}">Status for ${safe(t.id)}</label><select class="button" id="status-${safe(t.id)}" data-ticket-status="${safe(t.id)}">${statuses.map(s=>`<option ${t.status===s?'selected':''}>${s}</option>`).join('')}</select>`]),'Work orders'))}</div>
+ <div class="grid equal">
+ ${card('Add a work order',`<form id="ticketForm"><div class="fields"><label class="field">Work order title<input id="ticketTitle" type="text" required maxlength="100"></label>${select('Equipment','ticketUnit',equipment(p).map(e=>[e.id,e.id]),state.equipment)}${select('Work type','ticketKind',[['Inspection','Inspection'],['Cleaning','Cleaning'],['Corrective','Corrective'],['Upgrade','Upgrade']],'Inspection')}${select('Priority','ticketPriority',[['Medium','Medium'],['High','High'],['Low','Low']],'Medium')}<label class="field">Due date<input id="ticketDue" type="date" required></label>${field('Recorded cost (€)','ticketCost',0,'min="0" max="10000000"')}</div><button class="button primary">Create work order</button><p class="form-note">${persistence?'Changes are stored in this browser.':'Browser storage is unavailable. Changes last for this session.'}</p></form>`)}
+ ${card('Maintenance intervals',table(['Service','Cadence / trigger','Basis'],[['PV cleaning','Review every 30 days','Soiling trend, weather and recoverable value'],['Inverter inspection','Every 90 days in sample','OEM schedule, ambient conditions and alarms'],['Firmware / upgrade','Quarterly assessment','OEM bulletins and approved site window'],['Spares review','Monthly','Lead time, criticality and installed population']],'Maintenance plan'),'Planning examples · Site and OEM approval required.')}
+ </div>
+ ${card('Spare parts and reorder flags',table(['Part','Compatibility','On hand','Minimum','Lead time','Stock check'],spareItems.filter((_,i)=>p.battery||i!==3).map(r=>[...r,r[2]<r[3]?pill('Review reorder','warn'):pill('Stock covered')]),'Spare parts inventory'))}`;
+}
+const scenarios={peak:'Peak shaving',shift:'PV energy shifting',trade:'Trading cycle'};
+const batteryPrefs={};
+function baseBattery(p){
+ return {size:p.battery||12,power:p.battery?p.battery/4:4,eff:88,soc:50,reserve:15,limit:p.mw*.78,low:45,high:110,wear:13,peakValue:40};
+}
+function batteryModel(p,cfg,mode){
+ const sun=Array.from({length:24},(_,h)=>h>=6&&h<=18?Math.sin((h-6)*Math.PI/12)*p.mw*.75:0);
+ const load=Array.from({length:24},(_,h)=>p.mw/32*(3.3+(h>=17&&h<=21?5.4:0)+(h>=8&&h<=16?1.7:0)));
+ const base=load.map((v,i)=>v-sun[i]);
+ const e=Math.sqrt(cfg.eff/100), reserve=cfg.size*cfg.reserve/100, limit=cfg.limit;
+ const upper=cfg.size*.95;
+ let soc=cfg.size*cfg.soc/100, charge=0, discharge=0, before=0, after=0;
+ const startSoc=soc, net=[], socs=[], flows=[];
+ base.forEach((v,h)=>{
+  const price=h>=17&&h<=21?cfg.high:cfg.low;
+  const eligibleCharge=mode==='trade'?(h<=5||h>=10&&h<=15):(h>=8&&h<=16&&v<0);
+  const c=Math.max(0,eligibleCharge?Math.min(cfg.power,(upper-soc)/e,mode==='trade'?Math.max(0,limit-v):-v):0);
+  const eligibleDischarge=mode==='peak'?(h>=17&&h<=21&&v>0):(h>=17&&h<=21);
+  const maxDischarge=Math.max(0,v+limit);
+  const eveningHoursLeft=22-h;
+  const targetDischarge=mode==='peak'?Math.max(0,v-Math.max(0,Math.max(...base)-cfg.power)):(mode==='shift'?Math.max(0,v):cfg.power);
+  const d=c===0&&eligibleDischarge?Math.max(0,Math.min(cfg.power,(soc-startSoc)*e,(soc-reserve)*e,maxDischarge,targetDischarge,mode==='peak'?Math.max(0,(soc-startSoc)*e/eveningHoursLeft):Infinity)):0;
+  soc+=c*e-d/e;charge+=c;discharge+=d;net.push(v+c-d);socs.push(soc/cfg.size*100);flows.push([c,d]);
+  before+=v*price;after+=(v+c-d)*price;
+ });
+ const reduction=Math.max(0,Math.max(...base)-Math.max(...net));
+ const demand=mode==='peak'?reduction*cfg.peakValue:0;
+ return {base,net,socs,flows,charge,discharge,reduction,demand,margin:before-after-discharge*cfg.wear+demand,soc,stock:soc-startSoc,
+  dispatchBreach:net.some(v=>Math.abs(v)>limit)};
+}
+function batteryView(p){
+ const cfg=batteryPrefs[p.id]??baseBattery(p);
+ const r=batteryModel(p,cfg,state.scenario);
+ const hours=Array.from({length:24},(_,h)=>String(h).padStart(2,'0')+':00');
+ return title('Battery dispatch',p.name+' · '+(p.battery?'Installed storage scenario':'Storage retrofit scenario'),pill('Advisory simulation','neutral'))+
+ `<div class="toolbar">${Object.entries(scenarios).map(([v,n])=>btn(n,'scenario:'+v,'button'+(state.scenario===v?' active':''))).join('')}</div>
+ ${kpis(['Peak import reduction',nf(r.reduction,2)+' MW','Hourly baseline vs simulated peak'],['Charge / discharge',nf(r.charge,1)+' / '+nf(r.discharge,1)+' MWh','AC modeled volumes'],['Modeled value',eur(r.margin),'Energy + optional peak value − cycling'],['Closing SoC',nf(r.soc/cfg.size*100,1)+'%','Opening '+nf(cfg.soc,1)+'%'])}
+ <div class="grid">${card('Grid exchange',plot('dispatch',[{name:'PV and load baseline',color:colors.blue,v:r.base},{name:'With battery',color:colors.green,v:r.net}],hours,'MW'),'Positive = import · negative = export')}
+ ${card('Scenario assumptions',`<form id="batteryForm"><div class="fields">${field('Capacity (MWh)','b-size',cfg.size,'min="0.1" max="500"')}${field('Power (MW)','b-power',cfg.power,'min="0.1" max="150"')}${field('Round-trip efficiency (%)','b-eff',cfg.eff,'min="50" max="100"')}${field('Opening SoC (%)','b-soc',cfg.soc,'min="0" max="95"')}${field('SoC reserve (%)','b-reserve',cfg.reserve,'min="0" max="95"')}${field('Grid limit (MW)','b-limit',cfg.limit,'min="0.1" max="200"')}${field('Off-peak (€/MWh)','b-low',cfg.low,'min="-500" max="2000"')}${field('Peak (€/MWh)','b-high',cfg.high,'min="-500" max="2000"')}${field('Wear (€/MWh out)','b-wear',cfg.wear,'min="0" max="1000"')}${field('Peak value (€/MW-day)','b-peakValue',cfg.peakValue,'min="0" max="10000"')}</div><button class="button primary">Simulate</button><p id="batteryError" class="form-note error" role="status"></p></form>`)}</div>
+ <div class="note"><strong>Before approval</strong><p>${r.dispatchBreach?'One or more hours exceed the grid limit. Resolve the breach before using this schedule.':'Modeled grid exchanges stay within the entered limit.'} ${r.stock>.02?'Closing inventory is higher than opening inventory. The model leaves that energy uncredited.':'The model preserves opening inventory in the ending energy balance.'} Verify tariffs, market eligibility, degradation and approved limits with the operator.</p></div>
+ ${card('Hourly dispatch and price window',table(['Hour','Base MW','Battery charge MW','Battery discharge MW','Net MW','End SoC','Price'],hours.map((h,i)=>[h,nf(r.base[i],2),nf(r.flows[i][0],2),nf(r.flows[i][1],2),nf(r.net[i],2),nf(r.socs[i],1)+'%',eur(i>=17&&i<=21?cfg.high:cfg.low)+'/MWh']),'Battery dispatch schedule'),'Single illustrative day, same import and export rate in each time window.')}`;
+}
+const financePrefs={};
+function baseFinance(p){
+ return {price:p.market,opex:p.service*12+210000,discount:8,years:10,sale:p.mw*540000,upgradeCap:p.mw*28500,upgradeGain:4,storageCap:2900000,storageMargin:320000};
+}
+function financeView(p){
+ const f=financePrefs[p.id]??baseFinance(p), production=p.raw*12, gross=production*f.price, base=gross-f.opex;
+ const factor=f.discount===0?f.years:(1-(1+f.discount/100)**(-f.years))/(f.discount/100);
+ const uplift=gross*f.upgradeGain/100;
+ const options=[
+  ['Hold and operate',0,base,base*factor,'Baseline production and recurring cost'],
+  ['Sell asset',-f.sale,0,f.sale,'Entered indicative net proceeds today'],
+  ['Upgrade PV',f.upgradeCap,base+uplift,(base+uplift)*factor-f.upgradeCap,'Entered annual yield gain; unchanged operating cost'],
+  ['Add storage',f.storageCap,base+f.storageMargin,(base+f.storageMargin)*factor-f.storageCap,'Entered annual net storage margin']
+ ];
+ return title('Finance and ERP',p.name+' · Asset valuation and operating economics',pill('Illustrative inputs','neutral'))+
+ kpis(['Annualized energy',nf(production)+' MWh','12 × sample month'],['Annual energy revenue',eur(gross),'Illustrative energy price'],['Annualized operating cost',eur(f.opex),'Editable cost input'],['Operating cash proxy',eur(base),'Energy revenue less recurring cost'])+
+ `<div class="grid">${card('Asset options',table(['Option','Capital outlay / (proceeds)','Annual cash proxy','Illustrative NPV','Basis'],options.map(r=>[r[0],eur(r[1]),eur(r[2]),eur(r[3]),r[4]]),'Asset finance scenarios'),'Present-value comparison over a common horizon.') }
+ ${card('Market and cost assumptions',`<form id="financeForm"><div class="fields">
+ ${field('Energy price (€/MWh)','f-price',f.price,'min="-500" max="2000"')}${field('Annual operating cost (€)','f-opex',f.opex,'min="0" max="1000000000"')}${field('Discount rate (%)','f-discount',f.discount,'min="0" max="50"')}${field('Horizon (years)','f-years',f.years,'min="1" max="40"')}${field('Net sale proceeds (€)','f-sale',f.sale,'min="0" max="1000000000"')}${field('PV upgrade CAPEX (€)','f-upgradeCap',f.upgradeCap,'min="0" max="1000000000"')}${field('PV output gain (%)','f-upgradeGain',f.upgradeGain,'min="-30" max="100"')}${field('Storage CAPEX (€)','f-storageCap',f.storageCap,'min="0" max="1000000000"')}${field('Annual storage margin (€)','f-storageMargin',f.storageMargin,'min="-100000000" max="100000000"')}</div>
+ <button class="button primary">Recalculate</button><p id="financeError" class="form-note error" role="status"></p></form>`)}</div>
+ <div class="note">The scenario uses flat annual cash flows and zero terminal value for retained assets. It excludes tax, debt, inflation and residual value. Replace the sample price and net sale estimate with a verified PPA or market feed and comparable transactions.</div>
+ ${card('ERP and market data mapping',table(['Source','Link key','What to reconcile'],[['ERP or finance ledger','Site, cost centre, work order, asset ID','Labor, parts, contracted service, capital spend and posted actuals'],['Meter and settlement','Meter point, interval, contract ID','Export and import volumes, PPA terms, day-ahead or settlement price'],['CMMS','Equipment ID, failure mode, work order key','Travel, labor, spares, warranty recovery and downtime'],['Asset valuation and quotes','Project ID, quote date, equipment scope','Net sale proceeds, upgrade price, storage CAPEX and bid validity']],'ERP field mapping'),'Integration design · Connect sources during implementation.')}`;
+}
+const topics={
+ data:{name:'Data quality',phase:'First pilot',why:'Rank suspect signals and keep bad data out of performance and dispatch calculations.',logic:'Apply deterministic timestamp, cadence, unit and range checks first. Compare irradiance and meter residuals by device and tag. Keep raw samples and flag corrected or imputed values.',evidence:'POA logger, meter totals, timestamp duplicates, historian coverage and configuration revisions.',train:'Label sensor freezes, late telemetry, counter resets and genuine curtailment. Replay the same events on a second project.',gate:'Check false alerts, valid interval coverage, acceptance of backfill and KPI accuracy after treatment.',link:'lens:quality',action:'Inspect data quality'},
+ asset:{name:'Asset performance',phase:'First pilot',why:'Identify where lost energy can actually be recovered and suggest a technician check.',logic:'Predict expected AC power from irradiance, temperature, time of day and equipment class. Compare residuals with matched peers. Exclude curtailed and invalid intervals. Keep probable causes separate from confirmed faults.',evidence:'Inverter AC/DC, POA, MPPT peer current, device alarms and curtailment records.',train:'Capture the confirmed cause and restoration evidence in each closed ticket. Hold out future time periods and entire sites for validation.',gate:'Track alert precision, false alerts per site-week, lead time and recovered MWh against the pre-repair baseline.',link:'nav:equipment',action:'Inspect equipment'},
+ portfolio:{name:'Portfolio decisions',phase:'First pilot',why:'Rank genuine performance gaps and route the highest-value actions first.',logic:'Compare expected vs measured yield by weather, region, technology and time period. Value recoverable energy using the applicable tariff and confidence range. Rank actions by net impact and operational urgency.',evidence:'Validated site meters, comparable cohorts, performance baselines, tariffs and loss reasons.',train:'Review loss labels and avoided costs per site. Compare against a normalized fleet baseline.',gate:'Track confirmed recoverable MWh, action acceptance, value captured and ranking bias by site.',link:'nav:portfolio',action:'View portfolio'},
+ service:{name:'Service and spares',phase:'Pilot extension',why:'Reduce repeat visits and stockouts by ranking the work most likely to restore production.',logic:'Combine recurring alarms, operating exposure, failure labels, travel time and parts status. Estimate failure risk over a stated horizon and active repair time separately from logistics. Use cleaning benefit versus service cost and expected rain.',evidence:'CMMS closure notes, operating hours, service costs, stock levels, part compatibility and OEM schedules.',train:'Record verified failures, repair steps, parts consumed, time awaiting parts and measured result. Include still-operating units in reliability analysis.',gate:'Compare false work orders, time to repair, cost per recovered MWh and first-visit resolution.',link:'nav:service',action:'Review service queue'},
+ battery:{name:'Battery use',phase:'Advisory phase',why:'Recommend a schedule for peak reduction, energy shifting or trading while retaining battery availability.',logic:'Forecast generation, load and market prices with uncertainty. Use constrained optimization for SoC, power, connection limits, reserve, efficiency and degradation. Compare to a no-battery baseline and replay in shadow mode.',evidence:'PV and load forecasts, utility meter, tariffs, BMS, PCS, approved operating envelope and warranty.',train:'Backtest revenue, peak relief and forecast errors. Record operator override reasons and realized performance.',gate:'Track net margin after losses and wear, peak relief, limit violations and forecast error. Require site approval for dispatch.',link:'nav:battery',action:'Run an advisory scenario'},
+ finance:{name:'Commercial decisions',phase:'ERP phase',why:'Explain which inputs drive the economics of holding, selling or modifying an asset.',logic:'Use a versioned cash-flow model for assumptions and sensitivity. Let AI explain drivers, missing records and tradeoffs using approved market inputs. Reconcile estimates to actual ERP and settlement costs.',evidence:'ERP costs, metered volumes, contracts, market prices, quotes and approved investment assumptions.',train:'Capture accepted business cases and realized operating costs. Keep market observations and indicative assumptions distinct.',gate:'Measure reconciliation accuracy, assumption freshness and projected vs realized value.',link:'nav:finance',action:'Compare asset options'}
+};
+function aiView(p){
+ const a=topics[state.topic];
+ const unit=equipment(p).find(e=>e.id===state.equipment)??equipment(p)[0];
+ const loss=Math.max(0,p.forecast-p.raw)*mix(p), price=(financePrefs[p.id]??baseFinance(p)).price;
+ const warnings={
+  data:`${nf(p.coverage,1)}% weather coverage in the sample. Confirm the POA gaps against LOG-01 before treating normalized KPIs as complete.`,
+  asset:`${unit.id} · ${unit.note}. ${unit.ratio!==null?'Compare '+signed(delta(unit.ratio,1))+'% sample variance against matched units.':'Confirm the available measurement and inspection evidence.'}`,
+  portfolio:`${nf(loss)} MWh below modeled site forecast in the selected period. At ${eur(price)}/MWh, the gross exposure is ${eur(loss*price)} before loss attribution and contract adjustments.`,
+  service:`${tickets.filter(t=>t.site===p.id&&t.status!=='Resolved').length} active work orders on this project. Check condition, recoverable output, safety, and whether compatible spares are available.`,
+  battery:`${p.battery?nf(p.battery)+' MWh installed storage sample':'Add-storage case with a proposed battery'}. Compare net dispatch value and grid-limit checks in each scenario.`,
+  finance:`${eur(price)}/MWh scenario price. Treat this value as an assumption until the applicable contract price or timestamped market quote is verified.`
+ };
+ return title('AI Toolbox',p.name+' · Recommended checks, evidence and acceptance measures',pill('Rules-based demo','neutral'))+
+ `<div class="toolbar" aria-label="Recommendation categories">${Object.entries(topics).map(([v,c])=>btn(c.name,'ai:'+v,'button'+(state.topic===v?' active':''))).join('')}</div>
+ <div class="grid equal">${card(a.name,`<div class="flow">${pill(a.phase)}</div><p>${a.why}</p><div class="note"><strong>Sample finding</strong><p>${warnings[state.topic]}</p></div><h3>Recommended approach</h3><p class="mini">${a.logic}</p>${btn(a.action,a.link,'button primary')}`)}
+ ${card('Evidence and model validation',`<dl class="definition"><dt>Inputs</dt><dd>${a.evidence}</dd><dt>Training feedback</dt><dd>${a.train}</dd><dt>Acceptance measures</dt><dd>${a.gate}</dd></dl>`)}</div>
+ ${card('From a finding to an approved action',`<div class="flow">${['Validate data','Generate a finding','Review options','Approve an action','Measure result'].map(v=>pill(v,'neutral')).join('')}</div><p class="mini">Keep source references, model revision, time window, confidence, decision owner and outcome. When signals are unverified, ask for a human review before opening an operational action.</p><div class="toolbar">${btn('Prepare a review work order','draft','button')}</div>`)}`;
+}
+const views={portfolio,project:projectView,equipment:equipmentView,energy:energyView,service:serviceView,battery:batteryView,finance:financeView,ai:aiView};
+function render(focus){
+ chartJobs.length=0;
+ const name=navs.find(([k])=>k===state.view)[1];
+ $('#crumb').textContent='Asset Intelligence / '+name;
+ for(const b of $('#nav').querySelectorAll('button')){
+  if(b.dataset.action==='nav:'+state.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+ }
+ $('#site').value=state.site;
+ $('#period').value=state.period;
+ $('#main').innerHTML=views[state.view](project())+`<footer class="footer">Synthetic demonstration · Year and lifetime totals are scaled sample histories. No plant, ERP or market feed connected. <a href="https://pvpmc.sandia.gov/modeling-guide/5-ac-system-output/pv-performance-metrics/performance-ratio/" target="_blank" rel="noopener">PR methodology</a></footer>`;
+ if(focus){window.scrollTo({top:0});$('#main').focus({preventScroll:true});}
+ requestAnimationFrame(()=>chartJobs.forEach(draw));
+}
+$('#nav').innerHTML=navs.map(([k,t,i])=>btn(`<span class="icon" aria-hidden="true">${i}</span>${t}`,'nav:'+k,'nav-item')).join('');
+$('#site').innerHTML=projects.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+$('#site').addEventListener('change',e=>{state.site=e.target.value;state.equipment='';if(state.view==='portfolio')state.view='project';render(false);});
+$('#period').addEventListener('change',e=>{state.period=e.target.value;render(false);});
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-action]');
+ if(!button)return;
+ const [key,value]=button.dataset.action.split(':');
+ let go=false;
+ if(key==='nav'){state.view=value;go=true;}
+ if(key==='site'){state.site=value;state.equipment='';state.view='project';go=true;}
+ if(key==='type'){state.type=value;state.equipment='';}
+ if(key==='eq')state.equipment=value;
+ if(key==='lens'){go=state.view!=='energy';state.lens=value;state.view='energy';}
+ if(key==='scenario')state.scenario=value;
+ if(key==='ai'){
+  go=state.view!=='ai';state.topic=value;
+  if(state.view==='portfolio'&&value==='asset'){state.site='p1';state.equipment='INV-07';state.type='Inverter';}
+  state.view='ai';
+ }
+ if(key==='battery'){state.site=value;state.view='battery';go=true;}
+ if(key==='string'){state.view='equipment';state.type='PV string';state.equipment='STR-A17';go=true;}
+ if(key==='draft'){
+  state.view='service';render(true);
+  $('#ticketTitle').value=topics[state.topic].name+' review';
+  $('#ticketTitle').focus();return;
+ }
+ render(go);
+ if(!go)Array.from(document.querySelectorAll('button[data-action]')).find(b=>b.dataset.action===button.dataset.action)?.focus({preventScroll:true});
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='statusFilter'){state.sfilter=e.target.value;render(false);$('#statusFilter').focus();}
+ const id=e.target.dataset.ticketStatus;
+ if(id){const ticket=tickets.find(t=>t.id===id);if(ticket){ticket.status=e.target.value;saveTickets();render(false);document.getElementById('status-'+id)?.focus();}}
+});
+function readNumbers(prefix,base){
+ return Object.fromEntries(Object.keys(base).map(k=>[k,document.getElementById(prefix+k).valueAsNumber]));
+}
+document.addEventListener('submit',e=>{
+ const ids=['ticketForm','batteryForm','financeForm'];
+ if(!ids.includes(e.target.id))return;
+ e.preventDefault();
+ if(!e.target.reportValidity())return;
+ const p=project();
+ if(e.target.id==='ticketForm'){
+  const name=$('#ticketTitle').value.trim();
+  if(!name){$('#ticketTitle').focus();return;}
+  const index=Math.max(1000,...tickets.map(t=>Number(t.id.slice(3))))+1;
+  tickets.unshift({id:'WO-'+index,site:p.id,unit:$('#ticketUnit').value,kind:$('#ticketKind').value,title:name,status:'Open',priority:$('#ticketPriority').value,cost:$('#ticketCost').valueAsNumber,due:$('#ticketDue').value,alarm:'Manual entry'});
+  state.sfilter='all';saveTickets();
+ }
+ if(e.target.id==='batteryForm'){
+  const config=readNumbers('b-',baseBattery(p));
+  if(config.soc<config.reserve){$('#batteryError').textContent='Opening SoC must be at least the reserve.';return;}
+  batteryPrefs[p.id]=config;
+ }
+ if(e.target.id==='financeForm'){
+  const config=readNumbers('f-',baseFinance(p));
+  if(!Number.isInteger(config.years)){$('#financeError').textContent='Enter a whole number of years.';return;}
+  financePrefs[p.id]=config;
+ }
+ render(false);
+});
+let frame;
+window.addEventListener('resize',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>chartJobs.forEach(draw));});
+render(false);
+</script>
+</body>
+</html>

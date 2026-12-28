@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aeconet Helpdesk &amp; Service Tool</title>
+<style>
+:root{color-scheme:light;--nav:#10282e;--ink:#172b32;--muted:#4b6067;--green:#00644f;--lime:#d8f896;--paper:#f3f7f5;--border:#d9e5e0;--soft:#ecf5f0;--white:#fff;--amber:#814615;--warn:#fff0dd}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}button,input,textarea,select{font:inherit}button,select{cursor:pointer}a{color:var(--green)}:focus-visible{outline:3px solid #337ead;outline-offset:3px}h1,h2,h3,p{margin:0 0 9px}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.043em;line-height:1.13}h2{font-size:20px;letter-spacing:-.022em;line-height:1.25}h3{font-size:16px}.shell{display:grid;grid-template-columns:215px minmax(0,1fr);min-height:100vh}.side{background:var(--nav);color:#e4eeea;padding:24px 16px;position:sticky;top:0;height:100dvh}.brand{display:flex;align-items:center;gap:11px;padding:0 4px 24px}.brand i{background:var(--lime);color:var(--nav);font-style:normal;font-size:23px;font-weight:850;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;flex:none}.brand strong{display:block;color:white;font-size:21px;line-height:1.15}.brand small{color:#b4ccc5;font-size:13px}.side nav{display:grid;gap:5px}.side button{border:0;background:none;color:inherit;text-align:left;border-radius:8px;padding:10px 12px;font-size:14px;font-weight:650;white-space:nowrap}.side button:hover,.side button[aria-current=page]{background:#244248;color:var(--lime)}.top{background:white;border-bottom:1px solid var(--border);padding:11px clamp(15px,3vw,37px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}.top .actions{margin:0}main{max-width:1320px;margin:auto;padding:27px clamp(15px,3vw,37px) 38px}.hero{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:19px}.muted{color:var(--muted)}.mini{font-size:14px;color:var(--muted)}.card{background:white;border:1px solid var(--border);border-radius:13px;padding:17px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:12px 0}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.wide{margin:13px 0}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.btn,input,select,textarea{border:1px solid #bbcfc6;background:white;color:var(--ink);border-radius:8px;padding:7px 10px}.btn{font-size:14px;font-weight:650;display:inline-block;text-decoration:none}.btn:hover{background:#e8f4ec}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.primary:hover{background:#004b3c}.btn.active{background:#dff0e6;border-color:#96bda9}.btn[disabled]{opacity:.55;cursor:default}.link{border:0;background:none;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:3px;font-weight:700;text-align:left}.tag{border-radius:100px;padding:3px 8px;background:#dff2e7;color:#235947;font-size:13px;font-weight:680;display:inline-block}.tag.warn{background:var(--warn);color:var(--amber)}.tag.neutral{background:#eaf0ef;color:#43595e}.note{border-left:3px solid #75b99e;padding:9px 12px;background:var(--soft);border-radius:4px;margin:10px 0;font-size:14px}.note.warn{border-color:#d6a86f;background:var(--warn);color:#61370f}.note p:last-child{margin:0}.field{display:grid;gap:4px;font-size:14px;font-weight:650;min-width:0}.field input,.field select,.field textarea{width:100%;min-width:0;font-weight:400}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:10px 0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{border-bottom:1px solid var(--border);padding:9px 8px;vertical-align:top}th{background:#f2f7f4;color:#40585b;white-space:nowrap}tr:last-child td{border-bottom:0}.number{font-size:31px;font-weight:760;line-height:1.2;letter-spacing:-.035em}.cover{background:var(--nav);border:1px solid #27484b;border-radius:13px;color:white;padding:19px;min-height:170px;display:grid;align-content:center}.cover .mini{color:#bdcfca}.cover img{display:block;max-height:300px;max-width:100%;object-fit:contain;margin:auto}.photo{position:relative;display:table;max-width:100%;margin:0 auto 8px}.photo.markable{cursor:crosshair}.pin{position:absolute;width:18px;height:18px;border:3px solid white;border-radius:50%;background:#c7412b;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #172b32;pointer-events:none}.file-card{display:flex;flex-direction:column;justify-content:space-between}.status{background:#e4f3e8;border:1px solid #aad5b6;padding:10px 12px;border-radius:8px;margin:0 0 13px}.status.error{background:var(--warn);border-color:#e4bb88}.status:empty{display:none}.check{display:flex;align-items:flex-start;gap:8px;font-size:14px;margin:9px 0}.check input{margin-top:5px;width:17px;height:17px;accent-color:var(--green)}.foot{border-top:1px solid var(--border);margin-top:20px;padding-top:10px;font-size:13px;color:var(--muted)}.evidence{white-space:pre-wrap;overflow-wrap:anywhere}.subline{margin:0;color:var(--muted)}ol{padding-left:22px;margin:6px 0 12px}li{margin:4px 0}.long{grid-column:1/-1}
+@media(max-width:850px){.shell{grid-template-columns:172px minmax(0,1fr)}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:670px){.shell{display:block}.side{height:auto;position:static;padding:11px}.brand{padding-bottom:10px}.side nav{display:flex;overflow:auto}.top,.hero{align-items:flex-start}.hero{flex-direction:column}.grid,.grid.three{grid-template-columns:1fr}main{padding-top:18px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side"><div class="brand"><i aria-hidden="true">a</i><div><strong>aeconet</strong><small>Helpdesk &amp; Service Tool</small></div></div><nav id="nav" aria-label="Helpdesk sections"></nav></aside>
+<div>
+<header class="top"><strong id="crumb">Service workspace</strong><div class="actions"><span class="tag neutral">Offline prototype</span><label for="role">Demo role</label><select id="role"><option>Service partner</option><option>Field technician</option><option>Helpdesk staff</option></select></div></header>
+<main id="main"><div class="hero"><div><h1>Helpdesk and Service Tool</h1><p class="muted">Loading the service workspace…</p></div></div><noscript>Enable JavaScript to use this offline dashboard.</noscript></main>
+</div></div>
+<script>
+'use strict';
+const pages={home:'Overview',contact:'Contact & cases',tool:'Technician app',library:'Knowledge library',var:'VAR assistance',parts:'Parts & warranty'};
+const assets=[
+ {id:'INV-07',name:'Sungrow SG350HX · Solar block A',model:'SG350HX',sn:'DEMO-SG-0007'},
+ {id:'INV-12',name:'SMA Sunny Central UP · Solar block B',model:'Sunny Central UP',sn:'DEMO-SMA-0012'},
+ {id:'BESS-03',name:'Demo battery rack · Storage block A',model:'Demo Rack R3',sn:'DEMO-R3-0003'},
+ {id:'GW-01',name:'Monitoring gateway · Control room',model:'Demo Gateway G1',sn:'DEMO-G1-0001'}
+];
+const library=[
+ {id:'KB-101',title:'Inverter alarm intake and event evidence',group:'Inverter',rev:'1.2',fit:'SG350HX',terms:['alarm','fault','trip','inverter','sungrow'],steps:['Record equipment model, serial number, fault code and event time.','Attach the OEM alarm screen and indicate whether other units were affected.','Have Helpdesk verify the approved OEM repair file for this serial and firmware.']},
+ {id:'KB-102',title:'Inverter service and replacement case',group:'Inverter',rev:'1.0',fit:'Sunny Central UP',terms:['alarm','fault','trip','inverter','sma','replacement'],steps:['Collect the unit identity, active fault code and preceding event history.','Collect the component label and installed revision for the OEM case.','Route the ticket to the authorized central-inverter service team.']},
+ {id:'KB-103',title:'Battery cooling and temperature case intake',group:'BESS',rev:'1.1',fit:'Demo Rack R3',terms:['temperature','cooling','hvac','bess','battery','thermal','heat'],steps:['Capture alarm timestamps and the reported BMS and HVAC statuses from approved monitoring views.','Record whether the issue affects one rack or the whole container.','Route active protective alarms through the site response procedure and the approved OEM escalation route.']},
+ {id:'KB-104',title:'Gateway and missing telemetry case',group:'Monitoring',rev:'1.0',fit:'Demo Gateway G1',terms:['logger','gateway','offline','telemetry','network','missing','comms'],steps:['Record last good reading, missing channels and whether local SCADA still shows the data.','Attach an approved status screenshot and note the site and time zone.','Route persistent gaps to SCADA support with the affected interval and source.']},
+ {id:'KB-105',title:'Spare-part identification and warranty review',group:'Parts',rev:'1.0',fit:'All models',terms:['part','spare','warranty','guarantee','serial','stock','replacement','rma'],steps:['Capture the installed part label, equipment serial, part revision and purchase or commissioning record.','Check the parts catalog for compatibility and reservation availability.','Submit the warranty review with the part serial and evidence before arranging a return.']}
+];
+const parts=[
+ {sku:'SG-FAN-K07',name:'Inverter cooling fan kit',models:['SG350HX'],stock:3,warehouse:'EU service depot',lead:'7–12 business days',dispatch:'1–2 business days',serial:'DEMO-FAN-007',installed:'INV-07',expiry:'2027-10-31'},
+ {sku:'SMA-FAN-C12',name:'Central inverter fan assembly',models:['Sunny Central UP'],stock:0,warehouse:'OEM order',lead:'15–25 business days',dispatch:'—',serial:'DEMO-CFAN-012',installed:'INV-12',expiry:'2026-10-31'},
+ {sku:'BMS-IF-R3',name:'BMS interface board',models:['Demo Rack R3'],stock:2,warehouse:'Regional service stock',lead:'10–15 business days',dispatch:'1–3 business days',serial:'DEMO-BMS-003',installed:'BESS-03',expiry:'2028-04-30'},
+ {sku:'GW-PSU-G1',name:'Gateway power supply',models:['Demo Gateway G1'],stock:5,warehouse:'EU service depot',lead:'5–8 business days',dispatch:'1–2 business days',serial:'DEMO-PSU-001',installed:'GW-01',expiry:'2027-08-31'}
+];
+const statuses=['New','Acknowledged','Assigned','In progress','Waiting for parts','Resolved','Verified closed'];
+const teams=['Helpdesk','Site O&M','Inverter OEM','BESS support','SCADA support','Parts & warranty'];
+const seed={cases:[{id:'HD-1001',channel:'App',asset:'INV-07',subject:'Recurring inverter alarm',note:'Review alarm history and confirm the exact firmware revision.',priority:'P2 · Degraded',team:'Inverter OEM',status:'Assigned'},{id:'HD-1002',channel:'Web',asset:'GW-01',subject:'Missing gateway readings',note:'Telemetry gaps reported by the site operator.',priority:'P3 · Routine',team:'SCADA support',status:'Acknowledged'}],requests:[],sessions:[],phone:''};
+const storeKey='aeconet-helpdesk-demo-v1';
+let db, persistent=true;
+try{const raw=localStorage.getItem(storeKey);db=raw?JSON.parse(raw):structuredClone(seed);}catch{db=structuredClone(seed);persistent=false;}
+const state={page:'home',role:'Service partner',channel:'App',caseId:'HD-1001',asset:'INV-07',question:'',answer:null,docQuery:'',docGroup:'All files',partAsset:'All assets',partQuery:'',check:null,varId:'',draft:'',draftNote:'',notice:''};
+const previewImages=new Map();
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const button=(label,action,cl='btn')=>`<button type="button" class="${cl}" data-action="${esc(action)}">${esc(label)}</button>`;
+const tag=(v,c='')=>`<span class="tag ${c}">${esc(v)}</span>`;
+const card=(title,body,note='')=>`<section class="card"><h2>${esc(title)}</h2>${note?`<p class="mini">${esc(note)}</p>`:''}${body}</section>`;
+const hero=(title,desc,action='')=>`<div class="hero"><div><h1>${esc(title)}</h1><p class="subline">${esc(desc)}</p></div>${action}</div>`;
+const input=(label,id,value='',attrs='')=>`<label class="field">${esc(label)}<input id="${id}" value="${esc(value)}" ${attrs}></label>`;
+const select=(label,id,options,value)=>`<label class="field">${esc(label)}<select id="${id}">${options.map(o=>{const [key,label]=Array.isArray(o)?o:[o,o];return `<option value="${esc(key)}" ${key===value?'selected':''}>${esc(label)}</option>`;}).join('')}</select></label>`;
+const area=(label,id,value='',attrs='')=>`<label class="field">${esc(label)}<textarea id="${id}" rows="3" ${attrs}>${esc(value)}</textarea></label>`;
+const assetOptions=assets.map(a=>[a.id,a.id+' · '+a.name]);
+const asset=id=>assets.find(a=>a.id===id);
+const record=(prefix,list)=>prefix+String(Math.max(1000,...list.map(r=>Number(r.id.split('-').at(-1))).filter(Number.isFinite))+1);
+const today=()=>new Date().toISOString().slice(0,10);
+function persist(){try{localStorage.setItem(storeKey,JSON.stringify(db));}catch{persistent=false;}}
+function gridTable(label,heads,rows){
+ return `<div class="tablewrap"><table aria-label="${esc(label)}"><thead><tr>${heads.map(x=>`<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${heads.length}">No matching records.</td></tr>`}</tbody></table></div>`;
+}
+const saveFile=(name,body,type)=>{
+ const url=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+const norm=s=>s.toLowerCase().trim();
+const remaining=p=>p.stock-db.requests.filter(x=>x.sku===p.sku&&x.kind==='Reservation'&&x.status==='Requested').reduce((n,x)=>n+x.qty,0);
+function home(){
+ const open=db.cases.filter(c=>c.status!=='Verified closed').length;
+ return hero('Helpdesk and Service Tool','Technical support for solar and battery sites',button('Open a support case','go:contact','btn primary'))+
+ `<div class="grid three">${card('Active cases',`<div class="number">${open}</div><p class="mini">App, web and telephone requests</p>`)}${card('Knowledge files',`<div class="number">${library.length}</div><p class="mini">Search by model, fault or service topic</p>`)}${card('Parts in stock',`<div class="number">${parts.filter(p=>remaining(p)>0).length}</div><p class="mini">Catalog items with sample availability</p>`)}</div>
+ <div class="grid">${card('Get support',`<p>Start with the AI intake assistant, open a ticket for staff, or request a telephone callback.</p><div class="actions">${button('App support','channel:App','btn primary')}${button('Web support','channel:Web')}${button('Telephone support','channel:Telephone')}</div>`)}
+ ${card('Service technician and partner app',`<p>Select an asset, describe the issue and review matching files. Send the case to staff when on-site identification or OEM confirmation is needed.</p><div class="actions">${button('Find a service solution','go:tool','btn primary')}${button('Open VAR','go:var')}</div>`)}
+ ${card('Installer knowledge library',`<p>Find model-specific files, check the revision, and download a copy for offline field reference.</p>${button('Browse repair files','go:library')}`)}
+ ${card('Spare parts and warranty',`<p>Look up compatibility, available stock and lead time. Check an installed serial against a sample warranty record.</p>${button('Find parts','go:parts')}`)}</div>`;
+}
+function contact(){
+ const c=db.cases.find(x=>x.id===state.caseId);
+ const phone=db.phone? `<a class="btn" href="tel:${esc(db.phone.replace(/[ ()-]/g,''))}">Call ${esc(db.phone)}</a>`:'';
+ return hero('Contact and support cases','One queue for installer requests, AI intake and staff follow-up')+
+ `<div class="grid">${card('Contact Helpdesk',`<div class="actions">${['App','Web','Telephone'].map(v=>button(v,'channel:'+v,'btn'+(v===state.channel?' active':''))).join('')}</div>
+ <div class="note">${state.channel==='Telephone'?'Request a staff callback. An optional service line lets the device open its dialer.':state.channel==='App'?'Submit an in-app service request. Start with the technician assistant if you need help describing the issue.':'Use the web intake form to place a case in the same staff queue.'}</div>
+ <form id="caseForm"><div class="fields">${select('Equipment','caseAsset',assetOptions,state.asset)}${select('Priority','casePriority',['P3 · Routine','P2 · Degraded','P1 · Urgent'],'P3 · Routine')}${input('Subject','caseSubject',state.draft,'required maxlength="120"')}${state.channel==='Telephone'?input('Callback number','callback','','required type="tel" maxlength="32"'):''}</div>${area('Issue and evidence','caseNote',state.draftNote,'required maxlength="1400"')}<div class="actions"><button class="btn primary">${state.channel==='Telephone'?'Log callback request':'Create support case'}</button>${button('Ask the AI assistant','go:tool')}${phone}</div></form>`)}
+ ${card('Staff case review',c?`<p>${tag(c.id)} ${tag(c.channel,'neutral')}</p><h3>${esc(c.subject)}</h3><p class="mini">${esc(c.asset)} · ${esc(c.priority)}</p><p class="evidence">${esc(c.note)}</p>${c.callback?`<p>Callback <a href="tel:${esc(c.callback.replace(/[ ()-]/g,''))}">${esc(c.callback)}</a></p>`:''}
+ ${state.role==='Helpdesk staff'?`<form id="staffForm"><div class="fields">${select('Assigned team','caseTeam',teams,c.team)}${select('Status','caseStatus',statuses,c.status)}</div><button class="btn primary">Update case</button></form>`:`<p class="mini">${esc(c.team)} · ${esc(c.status)}</p>`}
+ <div class="actions">${button('Open related VAR view','varcase:'+c.id)}</div>`:'<p>Select a case from the queue.</p>')}
+ </div>
+ <div class="wide">${card('Shared case queue',gridTable('Helpdesk cases',['Case','Equipment','Channel','Priority','Owner','Status'],db.cases.map(x=>[button(x.id+' · '+x.subject,'case:'+x.id,'link'),esc(x.asset),esc(x.channel),esc(x.priority),esc(x.team),tag(x.status,'neutral')])))}</div>
+ ${state.role==='Helpdesk staff'?card('Demo telephone settings',`<form id="phoneForm"><div class="fields">${input('Service line','phone',db.phone,'type="tel" maxlength="32" placeholder="Country code and number"')}</div><button class="btn">Save service line locally</button></form>`):''}`;
+}
+function tool(){
+ const a=asset(state.asset),r=state.answer;
+ const suggestions=['Inverter alarm and tripping','Battery cooling and temperature alarm','Gateway offline and missing readings','Installed part warranty'];
+ return hero('Technician and partner app','Find a service path using the installed model, symptom and supporting evidence')+
+ `<div class="grid">${card('Ask the AI service assistant',`<form id="askForm"><div class="fields">${select('Equipment','askAsset',assetOptions,state.asset)}${input('Fault code or observation','faultCode',r?.fault??'','maxlength="80"')}</div>${area('Describe the technical question','question',state.question,'required maxlength="1000"')}<div class="actions"><button class="btn primary">Find a service path</button></div></form><div class="actions">${suggestions.map((s,i)=>button(s,'suggest:'+i)).join('')}</div>`,'Offline demo · Answers are matched to the local knowledge files.')}
+ ${card('Service path',r?`<p>${tag(r.asset)} ${tag(r.doc?'Source matched':'Staff review needed',r.doc?'':'warn')}</p><h3>${esc(r.doc?r.doc.title:'Request a technical review')}</h3>${r.fault?`<p class="mini">Reported code or observation · ${esc(r.fault)}</p>`:''}
+ ${r.doc?`<ol>${r.doc.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><p class="mini">Source ${esc(r.doc.id)} · Revision ${esc(r.doc.rev)} · Demo intake guidance</p>`:'<p>Attach the equipment label, event time and approved status screenshot. Helpdesk can confirm the cause and identify the correct OEM repair file.</p>'}
+ <div class="actions">${r.doc?button('Download source file','doc:'+r.doc.id):''}${button('Send to staff','escalate','btn primary')}${button('Request VAR support','varask')}${button('Check compatible parts','partasset:'+r.asset)}</div>`:`<p>Select a unit and describe the issue. The assistant will return the closest applicable checklist, or route the question to staff for review.</p><div class="note"><strong>Selected equipment</strong><p>${esc(a.id)} · ${esc(a.model)} · ${esc(a.sn)}</p></div>`)}</div>`;
+}
+function knowledge(){
+ const q=norm(state.docQuery);
+ const records=library.filter(d=>(state.docGroup==='All files'||d.group===state.docGroup)&&(!q||norm([d.id,d.title,d.fit,d.group,...d.terms].join(' ')).includes(q)));
+ return hero('Knowledge library','Search and download field references by equipment, symptom or file ID')+
+ card('Find a repair or service file',`<form id="libraryForm"><div class="fields">${input('Search files','docQuery',state.docQuery,'type="search" placeholder="Model, fault, part or file ID"')}${select('Category','docGroup',['All files','Inverter','BESS','Monitoring','Parts'],state.docGroup)}</div><button class="btn primary">Search library</button></form>`)+
+ `<div class="grid three">${records.map(d=>`<article class="card file-card"><div><p>${tag(d.group,'neutral')} <span class="mini">${esc(d.id)} · Rev. ${esc(d.rev)}</span></p><h3>${esc(d.title)}</h3><p class="mini">${esc(d.fit)}</p><details><summary>Preview file</summary><ol>${d.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details></div><div class="actions">${button('Download file','doc:'+d.id)}</div></article>`).join('')||'<p class="mini">No matching files.</p>'}</div><p class="mini">Example intake files for this prototype. Production records should carry OEM approval, firmware applicability and revision control.</p>`;
+}
+function varView(){
+ const s=db.sessions.find(x=>x.id===state.varId);
+ const pic=s?(previewImages.get(s.id)||''):'';
+ return hero('VAR remote visual assistance','Share equipment identification, an annotated view and a case note with a field technician')+
+ `<div class="grid">${card('Prepare a visual handoff',`<form id="varForm"><div class="fields">${select('Related case','varCase',[['','Unlinked'],...db.cases.map(x=>[x.id,x.id+' · '+x.subject])],state.caseId)}${select('Equipment','varAsset',assetOptions,state.asset)}${input('Field recipient','varRecipient','','required maxlength="90" placeholder="Technician or service partner"')}${input('Identification detail','varMark','','required maxlength="150" placeholder="Part label, position or visible code"')}</div>${area('Handoff note','varNote',state.draft,'required maxlength="800"')}<label class="field">Optional authorized photo<input id="varPhoto" type="file" accept="image/png,image/jpeg,image/webp"></label><label class="check"><input id="varConsent" type="checkbox" required>I have permission to share this view and case details with the field recipient.</label><button class="btn primary">Prepare field handoff</button></form>`)}
+ ${card('Service member and technician view',s?`<div class="cover">${pic?`<div class="photo ${state.role==='Helpdesk staff'?'markable':''}"><img id="varEvidence" src="${pic}" alt="Equipment evidence shared in the VAR handoff">${s.pin?`<span class="pin" aria-label="Marked equipment location" style="left:${s.pin.x}%;top:${s.pin.y}%"></span>`:''}</div>${state.role==='Helpdesk staff'?'<p class="mini">Select a point on the image to mark the part.</p>':''}`:''}<div><strong>${esc(s.asset)} · ${esc(s.mark)}</strong><p class="mini">${esc(s.id)} · ${esc(s.recipient)} · ${esc(s.caseId||'Unlinked')}</p></div></div><div class="note"><p class="evidence">${esc(s.note)}</p></div><p>${tag(s.status)} ${s.hadPhoto&&!pic?tag('Photo requires reimport','warn'):''}</p><div class="actions">${state.role==='Helpdesk staff'?button('Export field handoff','sharevar:'+s.id,'btn primary'):''}${button('Acknowledge in field','ack:'+s.id)}${button('Open technician workspace','field:'+s.asset)}</div>`:`<div class="cover"><strong>No view selected</strong><p class="mini">Prepare a handoff, select a session or open a package received from Helpdesk.</p></div>`)}
+ </div>
+ <div class="grid">${card('Open a field handoff',`<form id="importForm"><label class="field">Handoff package (.json)<input id="importFile" required type="file" accept=".json,application/json"></label><div class="actions"><button class="btn primary">Import technician view</button></div></form>`,'Staff export the package. A field technician or partner can open it in a separate copy of the HTML.')}
+ ${card('Handoff history',gridTable('Visual handoffs',['View','Recipient','Status'],db.sessions.map(x=>[button(x.id+' · '+x.asset,'viewvar:'+x.id,'link'),esc(x.recipient),tag(x.status,'neutral')])))}</div>
+ <p class="mini">The prototype transfers a still image and case notes by file. Production VAR would add authenticated sessions and approved live video or screen sharing.</p>`;
+}
+function partsView(){
+ const q=norm(state.partQuery), a=asset(state.partAsset);
+ const rows=parts.filter(p=>(!a||p.models.includes(a.model))&&(!q||norm([p.sku,p.name,...p.models].join(' ')).includes(q)));
+ const w=state.check;
+ return hero('Spare parts and warranty','Check compatible parts, stock, dispatch windows and installed-part warranty records')+
+ `<div class="wide">${card('Spare-parts shop',`<form id="partSearch"><div class="fields">${select('Installed equipment','partAsset',[['All assets','All assets'],...assetOptions],state.partAsset)}${input('Find a part','partQuery',state.partQuery,'type="search" placeholder="Part number or description"')}</div><button class="btn primary">Filter stock</button></form>`+gridTable('Parts availability',['Part','Compatible model','Warehouse','Available','Dispatch','Replenishment','Request'],rows.map(p=>[esc(p.sku)+'<br>'+esc(p.name),esc(p.models.join(', ')),esc(p.warehouse),tag(remaining(p)>0?remaining(p)+' available':'Backorder',remaining(p)>0?'':'warn'),esc(remaining(p)>0?p.dispatch:'—'),esc(p.lead),button(remaining(p)>0?'Request part':'Request ETA','reserve:'+p.sku)])))}</div>
+ <div class="grid">${card('Installed-part warranty review',`<form id="warrantyForm"><div class="fields">${select('Equipment','wAsset',assetOptions,a?.id??state.asset)}${input('Installed part serial','wSerial',w?.serial??'','required maxlength="90" placeholder="Example DEMO-FAN-007"')}${input('Review date','wDate',w?.date??today(),'required type="date"')}</div><button class="btn primary">Check sample record</button></form>${w?`<div class="note ${w.result==='Within sample term'?'':'warn'}"><p><strong>${esc(w.result)}</strong></p><p>${esc(w.serial)} · ${esc(w.asset)}${w.expiry?' · Recorded expiry '+esc(w.expiry):''}</p><p>Staff verify eligibility, installation evidence and any exclusions before an OEM claim or return.</p><div class="actions">${button('Create warranty review case','warrantydraft')}</div></div>`:''}`)}
+ ${card('Part requests',gridTable('Part requests',['Request','Part','Quantity','Status'],db.requests.map(r=>[esc(r.id),esc(r.sku)+'<br><span class="mini">'+esc(r.kind)+'</span>',esc(r.qty),tag(r.status,'neutral')])),'Reservations and backorder enquiries are local. Payments and supplier orders are outside this prototype.')}</div>`;
+}
+const renderers={home,contact,tool,library:knowledge,var:varView,parts:partsView};
+function render(focus=false){
+ $('#crumb').textContent='Service workspace / '+pages[state.page];
+ $('#role').value=state.role;
+ $('#nav').innerHTML=Object.entries(pages).map(([v,n])=>`<button data-action="go:${v}" ${state.page===v?'aria-current="page"':''}>${esc(n)}</button>`).join('');
+ const notice=state.notice; state.notice='';
+ $('#main').innerHTML=`<div class="status ${notice.startsWith('Unable')?'error':''}" role="status">${esc(notice)}</div>`+renderers[state.page]()+`<footer class="foot">Demo equipment and sample records. ${persistent?'Cases and requests stay in this browser.':'Browser storage is unavailable. Changes last for this session.'} No messages, calls or supplier orders are sent by the demo.</footer>`;
+ if(focus){const h=$('#main h1');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function go(page){state.page=page;render(true);}
+function notify(message){state.notice=message;render();}
+function lookup(question,id,fault){
+ const a=asset(id), words=new Set(norm(question+' '+fault).match(/[a-z0-9]+/g)||[]);
+ const ranked=library.filter(d=>d.fit===a.model||d.fit==='All models')
+  .map(d=>({d,score:d.terms.reduce((s,t)=>s+Number(words.has(t)),0)}))
+  .filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
+ return {asset:id,fault,doc:ranked[0]?.d};
+}
+const phoneOk=v=>/^\+?[0-9 ()-]{5,32}$/.test(v)&&v.replace(/\D/g,'').length>=5;
+const photoOk=v=>/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v)&&v.length<2800000;
+function readPhoto(file){
+ if(!file)return Promise.resolve('');
+ if(file.size>2000000||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error('Use a JPG, PNG or WebP under 2 MB.');
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>photoOk(reader.result)?resolve(reader.result):reject(new Error('Invalid image.'));
+  reader.onerror=()=>reject(new Error('The image could not be opened.'));
+  reader.readAsDataURL(file);
+ });
+}
+function requestPart(sku){
+ const p=parts.find(x=>x.sku===sku),count=remaining(p);
+ const dialog=$('#partDialog');
+ dialog.innerHTML=`<form id="reserveForm"><h2>${esc(count>0?'Request a reservation':'Request availability')}</h2><p>${esc(p.sku)} · ${esc(p.name)}</p><p class="mini">${esc(count>0?count+' available in '+p.warehouse:'Sample replenishment · '+p.lead)}</p><div class="fields">${select('Equipment','reserveAsset',assetOptions.filter(([id])=>p.models.includes(asset(id).model)),state.partAsset)}${input('Quantity','reserveQty',1,`type="number" required min="1" max="${count>0?count:99}" step="1"`)}</div><input id="reserveSku" type="hidden" value="${esc(sku)}"><div class="actions"><button class="btn primary">Submit local request</button><button type="button" class="btn" data-action="closedialog">Cancel</button></div></form>`;
+ dialog.showModal();
+}
+document.body.insertAdjacentHTML('beforeend','<dialog id="partDialog" aria-label="Spare part request" class="card" style="width:min(96vw,520px)"></dialog>');
+$('#role').addEventListener('change',e=>{state.role=e.target.value;render();$('#role').focus();});
+document.addEventListener('click',e=>{
+ if(e.target.id==='varEvidence'&&state.role==='Helpdesk staff'){
+  const session=db.sessions.find(s=>s.id===state.varId);
+  const box=e.target.getBoundingClientRect();
+  if(session&&box.width&&box.height){
+   session.pin={x:Math.min(100,Math.max(0,100*(e.clientX-box.left)/box.width)),y:Math.min(100,Math.max(0,100*(e.clientY-box.top)/box.height))};
+   persist();render();
+  }
+  return;
+ }
+ const b=e.target.closest('button[data-action]');
+ if(!b)return;
+ const [action,value]=b.dataset.action.split(':');
+ switch(action){
+  case 'go': return go(value);
+  case 'channel': state.channel=value;return go('contact');
+  case 'case': state.caseId=value;return render();
+  case 'doc': {
+   const d=library.find(x=>x.id===value);
+   return saveFile(d.id+'_Rev_'+d.rev+'.txt',
+    `aeconet Helpdesk | Prototype\n${d.title}\n${d.id} | Revision ${d.rev} | ${d.fit}\n\n${d.steps.map((x,i)=>(i+1)+'. '+x).join('\n')}\n\nExample intake guidance. Use approved OEM repair documentation for field work.\n`,'text/plain;charset=utf-8');
+  }
+  case 'suggest': {
+   const items=[['INV-07','Inverter alarm and tripping'],['BESS-03','Battery cooling and temperature alarm'],['GW-01','Gateway offline and missing readings'],['INV-07','Installed part warranty']];
+   [state.asset,state.question]=items[Number(value)];
+   state.answer=lookup(state.question,state.asset,'');return render();
+  }
+  case 'escalate': state.draft=state.question.slice(0,120);state.draftNote=[state.question,state.answer?.fault?'Reported code: '+state.answer.fault:'',state.answer?.doc?'Suggested knowledge file: '+state.answer.doc.id:''].filter(Boolean).join('\n');state.channel='App';return go('contact');
+  case 'varask': state.draft=state.question.slice(0,800);state.caseId='';return go('var');
+  case 'varcase':state.caseId=value;state.asset=db.cases.find(x=>x.id===value).asset;state.draft='';return go('var');
+  case 'viewvar':state.varId=value;return render();
+  case 'sharevar':{
+   if(state.role!=='Helpdesk staff')return;
+   const s=db.sessions.find(x=>x.id===value);
+   const img=previewImages.get(s.id)||'';
+   if(s.hadPhoto&&!img)return notify('Unable to export the image after a reload. Attach it in a new handoff or import the original package.');
+   return saveFile('aeconet_'+s.id+'_field_handoff.json',JSON.stringify({format:'aeconet-var-1',view:s,photo:img},null,2),'application/json');
+  }
+  case 'ack': {
+   const s=db.sessions.find(x=>x.id===value);
+   s.status='Acknowledged in field';persist();return notify('Field acknowledgement recorded locally.');
+  }
+  case 'field':state.asset=value;state.answer=null;return go('tool');
+  case 'partasset':state.partAsset=value;return go('parts');
+  case 'reserve':return requestPart(value);
+  case 'closedialog':return $('#partDialog').close();
+  case 'warrantydraft':state.asset=state.check.asset;state.draft='Warranty review for '+state.check.serial;state.draftNote='Installed part '+state.check.serial+' on '+state.asset+'. Review date '+state.check.date+'. '+state.check.result+'.';state.channel='App';return go('contact');
+ }
+});
+function value(id){return document.getElementById(id).value.trim();}
+async function submit(e){
+ const id=e.target.id;
+ if(!['caseForm','staffForm','phoneForm','askForm','libraryForm','varForm','importForm','partSearch','warrantyForm','reserveForm'].includes(id))return;
+ e.preventDefault();
+ if(!e.target.reportValidity())return;
+ switch(id){
+  case 'caseForm':{
+   const subject=value('caseSubject'),note=value('caseNote'),callback=state.channel==='Telephone'?value('callback'):'';
+   if(!subject||!note||(state.channel==='Telephone'&&!phoneOk(callback)))return notify('Unable to log this case. Enter a subject, issue and valid callback number if requested.');
+   const c={id:record('HD-',db.cases),channel:state.channel,asset:value('caseAsset'),subject,note,callback,priority:value('casePriority'),team:'Helpdesk',status:'New'};
+   db.cases.unshift(c);state.caseId=c.id;state.asset=c.asset;state.draft='';state.draftNote='';persist();return notify(c.id+' added to the local staff queue.');
+  }
+  case 'staffForm':{
+   if(state.role!=='Helpdesk staff')return;
+   const c=db.cases.find(x=>x.id===state.caseId);c.team=value('caseTeam');c.status=value('caseStatus');persist();return notify(c.id+' updated.');
+  }
+  case 'phoneForm':{
+   if(state.role!=='Helpdesk staff')return;
+   const p=value('phone');if(p&&!phoneOk(p))return notify('Unable to save. Enter a telephone number with at least five digits.');
+   db.phone=p;persist();return notify('Telephone settings saved locally.');
+  }
+  case 'askForm':
+   state.asset=value('askAsset');state.question=value('question');state.answer=lookup(state.question,state.asset,value('faultCode'));return render();
+  case 'libraryForm':
+   state.docQuery=value('docQuery');state.docGroup=value('docGroup');return render();
+  case 'partSearch':
+   state.partAsset=value('partAsset');state.partQuery=value('partQuery');return render();
+  case 'warrantyForm':{
+   const a=value('wAsset'),serial=value('wSerial'),date=value('wDate');
+   const p=parts.find(x=>norm(x.serial)===norm(serial)&&x.installed===a);
+   state.check={asset:a,serial,date,expiry:p?.expiry,result:p?(date<=p.expiry?'Within sample term':'Sample term expired'):'No matching installed-part record'};
+   return render();
+  }
+  case 'reserveForm':{
+   const p=parts.find(x=>x.sku===value('reserveSku'));
+   const a=asset(value('reserveAsset')),qty=Number(value('reserveQty')),balance=remaining(p);
+   if(!a||!p.models.includes(a.model)||!Number.isInteger(qty)||qty<1||qty>(balance>0?balance:99))return notify('Unable to reserve. Check compatibility and the available quantity.');
+   const r={id:record('PR-',db.requests),sku:p.sku,asset:a.id,qty,kind:balance>0?'Reservation':'ETA enquiry',status:'Requested'};
+   db.requests.unshift(r);$('#partDialog').close();persist();return notify(r.id+' saved as a local '+r.kind.toLowerCase()+'.');
+  }
+  case 'varForm':{
+   const s={caseId:value('varCase'),asset:value('varAsset'),recipient:value('varRecipient'),mark:value('varMark'),note:value('varNote'),status:'Ready for technician'};
+   if(!s.recipient||!s.mark||!s.note||!$('#varConsent').checked)return notify('Unable to prepare the handoff. Add the field information and confirm permission.');
+   const file=$('#varPhoto').files[0];
+   try{
+    const img=await readPhoto(file);
+    s.id=record('VAR-',db.sessions);s.hadPhoto=Boolean(img);
+    if(img)previewImages.set(s.id,img);
+    db.sessions.unshift(s);state.varId=s.id;state.draft='';persist();
+    return notify(s.id+' prepared. Open the staff role to export the field handoff.');
+   }catch(error){return notify('Unable to prepare the handoff. '+error.message);}
+  }
+  case 'importForm':{
+   const file=$('#importFile').files[0];
+   try{
+    if(!file||file.size>2850000)throw Error('Choose a valid handoff package under 2.85 MB.');
+    const {format,view:v,photo}=JSON.parse(await file.text());
+    if(format!=='aeconet-var-1'||!v||!asset(v.asset)||!/^VAR-\d{4,8}$/.test(v.id)||
+       !['caseId','recipient','mark','note'].every(k=>typeof v[k]==='string'&&v[k].length<=800)||
+       typeof photo!=='string'||(photo&&!photoOk(photo)))throw Error('Unrecognized handoff package.');
+    const existing=db.sessions.find(s=>s.id===v.id);
+    const same=existing&&['caseId','asset','recipient','mark','note'].every(k=>existing[k]===v[k]);
+    const sid=existing&&!same?record('VAR-',db.sessions):v.id;
+    if(!same)db.sessions.unshift({id:sid,caseId:v.caseId,asset:v.asset,recipient:v.recipient,mark:v.mark,note:v.note,status:'Received in field',hadPhoto:Boolean(photo)});
+    if(photo)previewImages.set(sid,photo);
+    if(v.pin&&[v.pin.x,v.pin.y].every(n=>Number.isFinite(n)&&n>=0&&n<=100))db.sessions.find(s=>s.id===sid).pin={x:v.pin.x,y:v.pin.y};
+    state.varId=sid;persist();return notify(sid+' opened in the technician view.');
+   }catch(error){return notify('Unable to open the handoff. '+error.message);}
+  }
+ }
+}
+document.addEventListener('submit',submit);
+render();
+</script>
+</body>
+</html>

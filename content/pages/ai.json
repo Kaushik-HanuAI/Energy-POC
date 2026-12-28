@@ -1,0 +1,48 @@
+{
+  "id": "ai", "title": "AI/ML Opportunities", "tone": "ai",
+  "lead": "Where AI helps, where a simple rule is better, and what data each idea needs. A person approves every action.",
+  "sections": [
+    {"id": "right-tool", "title": "The simplest tool that works", "intro": "AI is used only where rules and normal calculations are not enough.", "blocks": [
+      {"type": "cards", "kind": "proposal", "items": [
+        {"title": "Rules", "body": "Clear if-then logic. For example, ignore output alarms at night when sunlight is below 10 W/m².", "tag": "Level 1"},
+        {"title": "Calculations", "body": "Known formulas, such as performance ratio, downtime and neighbour comparison.", "tag": "Level 2"},
+        {"title": "AI models", "body": "Learn patterns from data for forecasts, early fault signs and drone pictures.", "tag": "Level 3"}], "src": ["CP | 6.1 Rule-Based Logic vs. Conventional Analytics vs. AI/ML Models"]}
+    ]},
+    {"id": "human", "title": "People stay in charge", "intro": "AI never sends a crew, opens a breaker or posts an invoice on its own.", "blocks": [
+      {"type": "flow", "kind": "proposal", "src": ["CP | 7.6 AI/ML Integration Flow Diagram", "AI | 4. Built-In Security & Low-Risk Launch Plan (From Day One)"], "nodes": [
+        {"id": "a", "col": 0, "row": 0, "label": "Check the data", "sub": "Clean and complete", "icon": "check", "how": "Doubtful sensors are flagged before any model runs."},
+        {"id": "b", "col": 1, "row": 0, "label": "Find an issue", "sub": "With confidence", "icon": "search", "how": "The model shows the evidence and how sure it is."},
+        {"id": "c", "col": 2, "row": 0, "label": "Show options", "sub": "With value in €", "icon": "list", "how": "Each option shows the energy and money it can recover."},
+        {"id": "d", "col": 3, "row": 0, "label": "Human approval", "sub": "Yes or no", "icon": "user", "how": "A responsible person approves or rejects. Rejections help to retrain the model."},
+        {"id": "e", "col": 4, "row": 0, "label": "Act and measure", "sub": "Work order or plan", "icon": "wrench", "how": "The recovered energy is measured, so the benefit is proven."},
+        {"id": "x", "col": 3, "row": 1, "label": "Rejected", "sub": "Feedback is stored", "icon": "undo", "how": "The reason is recorded and used for the next training."}],
+        "edges": [["a", "b"], ["b", "c"], ["c", "d"], ["d", "e"], ["d", "x", "data"]]}
+    ]},
+    {"id": "use-cases", "title": "16 practical uses", "intro": "Read directly from the proposal document. Open a card for inputs, model, benefits and limits.", "blocks": [
+      {"type": "usecases", "kind": "proposal", "file": "CP", "parent": "6.2 Detailed AI/ML Use Cases (16 Practical Applications)", "src": ["CP | 6.2 Detailed AI/ML Use Cases (16 Practical Applications)"]}
+    ]},
+    {"id": "worked-example", "title": "Worked example: which fault first?", "intro": "Two alarms arrive at 09:00. A simple calculation gives the order.", "blocks": [
+      {"type": "table", "kind": "sample", "columns": ["Alarm", "What happened", "Lost power", "Loss per hour at €63/MWh", "Order"], "rows": [
+        ["AL-1001", "Inverter INV-07 stopped producing", "210 kW", "€13.23", "First"],
+        ["AL-1003", "Short data gap at a gateway", "0 kW", "€0", "Later"]], "calc": "0.210 MW × €63/MWh = €13.23 per hour", "src": ["AI | 3) Revenue-Ranked Loss Analytics (Portfolio Triage — Fixing the Biggest Money Leaks First)", "SD | Screen content: projects"], "note": "The €63 price is the Serra Azul sample value. The multiplication is ours."},
+      {"type": "callout", "kind": "example", "text": "A drone sees panel MOD-A17 at 46 °C while its neighbours are at 42 °C. The AI marks the panel on the site map, links it to string STR-A17 and prepares a repair ticket. Nobody has to walk the rows in the sun.", "src": ["AI | 4) Drone Computer Vision + GIS Digital Twin (Finding Invisible Panel Hotspots)"]}
+    ]},
+    {"id": "data-needed", "title": "How much data each model needs", "intro": "This decides what can start early and what has to wait.", "blocks": [
+      {"type": "bars", "kind": "proposal", "horizontal": true, "title": "Minimum history", "unit": "months", "labels": ["Neighbour comparison", "Anomaly detection", "Generation forecast", "Degradation trend"], "series": [{"name": "History", "data": [0, 3, 6, 18]}], "note": "Lower end of the ranges in the document (3 months, 6–12 months, 18–24 months). Neighbour comparison needs no history.", "src": ["CP | 6.2 Detailed AI/ML Use Cases (16 Practical Applications)", "CP | 8. Long-Term Performance Degradation Analysis", "CP | 12. Challenges, Risks, and Dependencies"]}
+    ]},
+    {"id": "ai-phases", "title": "When each AI feature arrives", "blocks": [
+      {"type": "table", "kind": "proposal", "columns": ["AI phase", "Focus", "Features"], "rows": [
+        ["1", "Launch foundation", "Data checks, neighbour comparison, losses ranked by value"],
+        ["2", "Field efficiency", "Drone pictures, smart cleaning, early spare parts, technician assistant"],
+        ["3", "Energy management", "Battery plan and grid limits, as advice only"],
+        ["4", "Finance", "10-year comparison: hold, sell, upgrade panels or add a battery"]], "src": ["AI | 3. Problems Solved Through AI & ML (Plain-Language Breakdown + Examples)"]}
+    ]},
+    {"id": "hydrogen-ai", "title": "AI for the electrolyser", "intro": "The hydrogen prototype uses fixed rules on simulated data. It does not contain a trained model.", "blocks": [
+      {"type": "table", "kind": "fact", "columns": ["Check", "What it compares", "Suggested action"], "rows": [
+        ["Stack efficiency", "Energy per kg and cell voltage spread against the reference", "Compare at the same load and temperature, then inspect"],
+        ["Gas quality", "Purity, oxygen and moisture at the outlet", "Check the purifier and the analyzer calibration"],
+        ["Water", "Conductivity and water flow", "Take a sample and check the probe calibration"]], "src": ["ED | Screen content: ai", "EG | 4. All 7 Dashboard Sections Explained"]},
+      {"type": "callout", "kind": "proposal", "text": "Possible next step: when real stack data exists, the solar trend method could also be used for the stack, with energy per kg and cell voltage in place of the performance ratio. This is our idea and is not in the documents.", "src": []}
+    ]}
+  ]
+}
